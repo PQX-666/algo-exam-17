@@ -3,557 +3,522 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2563eb">
-<title>算法期末 7 天通关 · 手机/电脑双端实战</title>
+<meta name="theme-color" content="#ffffff">
+<title>算法期末 · 十七题通关</title>
 <style>
 :root{
-  --bg:#f3f5f8; --panel:#ffffff; --panel2:#f8fafc; --warm:#fffdf5;
-  --line:#e2e8f0; --line2:#cbd5e1;
-  --ink:#141e2e; --ink2:#445166; --ink3:#728096;
-  --brand:#2563eb; --brand-s:#eff5ff; --brand-b:#bfdbfe;
-  --ok:#059669; --ok-s:#ecfdf5; --ok-b:#a7f3d0;
-  --warn:#d97706; --warn-s:#fffbeb; --warn-b:#fde68a;
-  --err:#dc2626; --err-s:#fef2f2; --err-b:#fecaca;
-  --vio:#6d28d9; --vio-s:#f5f3ff;
-  --code-bg:#fbfcfe; --code-ink:#1e293b;
-  --b1:#3b82f6; --b2:#0d9488; --b3:#ea580c; --b4:#7c3aed;
+  --bg:#f6f7f9; --surface:#ffffff; --subtle:#f2f4f7;
+  --line:#e6e9ef; --line2:#d4dae3;
+  --ink:#111827; --ink2:#4b5563; --ink3:#8792a2;
+  --accent:#2563eb; --accent-s:#eef4ff; --accent-b:#c7dbff;
+  --ok:#059669; --ok-s:#eefbf5; --ok-b:#b6ebd1;
+  --warn:#c27803; --warn-s:#fef9ec; --warn-b:#f8df9c;
+  --err:#c81e1e; --err-s:#fef3f3; --err-b:#f7c5c5;
+  --code-bg:#fafbfd; --code-ink:#1f2937;
   --mono:"Cascadia Mono","JetBrains Mono","SF Mono",Consolas,Menlo,monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --r:14px;
-  --shadow:0 1px 3px rgba(15,23,42,.05), 0 4px 14px rgba(15,23,42,.04);
-  --nav-h:62px;
-  --top-h:54px;
+  --nav-h:58px; --top-h:52px;
 }
 html.dark{
-  --bg:#0d1117; --panel:#161b22; --panel2:#1c232d; --warm:#1f1b10;
-  --line:#2b3441; --line2:#3b4656;
-  --ink:#e6edf3; --ink2:#b1bac4; --ink3:#8b949e;
-  --brand:#58a6ff; --brand-s:#14233a; --brand-b:#1f4374;
-  --ok:#3fb950; --ok-s:#0f2618; --ok-b:#1d5c32;
-  --warn:#d29922; --warn-s:#2a200d; --warn-b:#6b4e12;
-  --err:#f85149; --err-s:#2c1415; --err-b:#6e2124;
-  --vio:#a371f7; --vio-s:#211936;
-  --code-bg:#11161d; --code-ink:#e6edf3;
-  --shadow:0 2px 8px rgba(0,0,0,.35);
+  --bg:#0e1015; --surface:#161922; --subtle:#1d212c;
+  --line:#262b38; --line2:#353c4d;
+  --ink:#eceff4; --ink2:#a8b0be; --ink3:#6e7787;
+  --accent:#5b9aff; --accent-s:#17253d; --accent-b:#274472;
+  --ok:#34d399; --ok-s:#10291f; --ok-b:#1d543d;
+  --warn:#fbbf24; --warn-s:#282110; --warn-b:#59461a;
+  --err:#f87171; --err-s:#2b1517; --err-b:#5e252a;
+  --code-bg:#12151d; --code-ink:#e5e9f0;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.68 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button{font-family:inherit;color:inherit}
-code{font-family:var(--mono);font-size:13px;background:var(--brand-s);color:var(--brand);padding:1px 6px;border-radius:5px}
+code{font-family:var(--mono);font-size:13px;background:var(--subtle);color:var(--ink);padding:1px 6px;border-radius:5px}
 
-/* ===== Shell: Desktop Sidebar + Mobile Bottom Bar ===== */
+/* Status Dots (clean 8px circles, no emoji clutter!) */
+.sdot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.sdot.s0{background:var(--line2)}
+.sdot.s1{background:#60a5fa}
+.sdot.s2{background:#f59e0b}
+.sdot.s3{background:#10b981}
+
+/* ===== Layout Shell ===== */
 #app{display:flex;min-height:100vh}
 #side{
-  position:fixed;inset:0 auto 0 0;width:300px;background:var(--panel);
+  position:fixed;inset:0 auto 0 0;width:272px;background:var(--surface);
   border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:50;
   transition:transform .24s cubic-bezier(.22,1,.36,1);
 }
 #main{
-  margin-left:300px;flex:1;min-width:0;
-  padding:20px 28px 40px;max-width:1060px;width:100%;
+  margin-left:272px;flex:1;min-width:0;
+  padding:28px 32px 56px;max-width:820px;width:100%;
 }
 .m-top{
   display:none;position:sticky;top:0;z-index:42;height:var(--top-h);
-  background:var(--panel);border-bottom:1px solid var(--line);
-  padding:0 12px;align-items:center;gap:8px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding:0 12px;align-items:center;gap:8px;
 }
-.m-top-title{flex:1;min-width:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.icon-btn{
-  border:1px solid var(--line);background:var(--panel2);color:var(--ink);
-  min-width:38px;height:38px;padding:0 10px;border-radius:10px;
-  font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+html.dark .m-top{background:rgba(22,25,34,.92)}
+.m-top-title{flex:1;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-btn{
+  border:none;background:transparent;color:var(--ink2);
+  width:38px;height:38px;border-radius:10px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
 }
-.icon-btn:active{transform:scale(.96)}
+.ic-btn:hover,.ic-btn:active{background:var(--subtle);color:var(--ink)}
 
 .m-bot{
   display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;
-  background:var(--panel);border-top:1px solid var(--line);
-  padding:4px 6px calc(4px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding:4px 8px calc(4px + env(safe-area-inset-bottom));
   grid-template-columns:repeat(4,1fr);gap:2px;
-  box-shadow:0 -4px 16px rgba(15,23,42,.06);
 }
+html.dark .m-bot{background:rgba(22,25,34,.95)}
 .mb-btn{
   border:none;background:transparent;color:var(--ink3);
-  height:52px;border-radius:11px;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  font-size:11px;font-weight:600;
+  height:50px;border-radius:10px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:11px;font-weight:500;
 }
-.mb-btn .mi{font-size:19px;line-height:1}
-.mb-btn.active{color:var(--brand);background:var(--brand-s)}
-#backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:48}
+.mb-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mb-btn.active{color:var(--accent);font-weight:600}
+#backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:48}
 
-/* ===== Sidebar Content ===== */
-.s-head{padding:14px 14px 11px;border-bottom:1px solid var(--line)}
-.s-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.s-row b{font-size:15.5px}
-.prog-bar{height:7px;border-radius:999px;background:var(--panel2);overflow:hidden;display:flex;margin-top:7px}
+/* ===== Sidebar ===== */
+.s-head{padding:18px 16px 14px;border-bottom:1px solid var(--line)}
+.s-brand{display:flex;align-items:center;justify-content:space-between}
+.s-brand b{font-size:15px;letter-spacing:-.2px}
+.s-prog-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:10px}
+.prog-bar{height:4px;border-radius:999px;background:var(--subtle);overflow:hidden;display:flex;margin-top:6px}
 .prog-seg{height:100%;transition:width .25s}
-.prog-seg.s3{background:var(--ok)}
-.prog-seg.s2{background:var(--warn)}
-.prog-seg.s1{background:var(--brand)}
-.prog-meta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink3);margin-top:6px}
+.prog-seg.s3{background:#10b981}.prog-seg.s2{background:#f59e0b}.prog-seg.s1{background:#60a5fa}
 
-.s-nav-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:10px 10px 8px;border-bottom:1px solid var(--line)}
-.snm-btn{
-  border:1px solid var(--line);background:var(--panel2);color:var(--ink2);
-  border-radius:9px;padding:7px 4px;font-size:12px;font-weight:700;cursor:pointer;text-align:center;
+.s-links{display:flex;gap:4px;padding:10px 12px 6px}
+.sl-btn{
+  flex:1;border:none;background:transparent;color:var(--ink2);
+  padding:7px 4px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;
 }
-.snm-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.sl-btn:hover{background:var(--subtle)}
+.sl-btn.active{background:var(--accent-s);color:var(--accent)}
 
-.s-tabs{display:flex;padding:8px 10px 0;gap:4px}
-.s-tab{flex:1;border:1px solid transparent;background:transparent;color:var(--ink3);padding:5px 4px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
-.s-tab.active{background:var(--brand-s);color:var(--brand);border-color:var(--brand-b)}
+.s-ctrl{padding:4px 12px 8px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.s-order{display:flex;background:var(--subtle);padding:2px;border-radius:8px}
+.so-btn{flex:1;border:none;background:transparent;color:var(--ink3);padding:4px 2px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer}
+.so-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.s-search{display:flex;gap:6px}
+#q{flex:1;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;background:var(--bg);color:var(--ink);outline:none}
+#q:focus{border-color:var(--accent);background:var(--surface)}
+.f-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink3);font-size:11.5px;padding:0 8px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.f-btn.on{border-color:var(--accent-b);background:var(--accent-s);color:var(--accent);font-weight:600}
 
-.s-filter{padding:8px 10px;display:flex;gap:6px}
-#q{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:var(--panel2);color:var(--ink);outline:none}
-#q:focus{border-color:var(--brand);background:var(--panel)}
-.todo-btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink3);font-size:12px;padding:0 9px;border-radius:9px;cursor:pointer;white-space:nowrap}
-.todo-btn.on{background:var(--warn-s);border-color:var(--warn-b);color:var(--warn);font-weight:700}
-
-#nav{flex:1;overflow:auto;padding:2px 8px 24px}
-.nav-grp{font-size:11px;font-weight:700;color:var(--ink3);padding:10px 8px 4px}
+#nav{flex:1;overflow:auto;padding:6px 8px 24px}
+.nav-grp{font-size:11px;font-weight:600;color:var(--ink3);padding:12px 10px 4px;letter-spacing:.3px}
 .nav-item{
-  display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;
-  cursor:pointer;color:var(--ink2);margin-bottom:2px;user-select:none;
+  display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;
+  cursor:pointer;color:var(--ink2);margin-bottom:1px;user-select:none;
 }
-.nav-item:hover{background:var(--panel2)}
-.nav-item.active{background:var(--brand-s)}
-.nav-item.active .ni-t{color:var(--brand);font-weight:700}
-.ni-no{font-family:var(--mono);font-size:11.5px;color:var(--ink3);width:22px;text-align:center;flex:0 0 22px}
-.ni-body{min-width:0;flex:1}
-.ni-t{font-size:13.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ni-sub{font-size:11px;color:var(--ink3);display:flex;gap:5px;margin-top:2px;align-items:center}
-.tag-mini{font-size:10px;padding:0 5px;border-radius:4px;background:var(--panel2);color:var(--ink2);font-weight:600}
-.tag-mini.easy{background:var(--ok-s);color:var(--ok)}
-.tag-mini.mid{background:var(--warn-s);color:var(--warn)}
-.st-btn{border:none;background:transparent;cursor:pointer;font-size:16px;padding:4px;border-radius:8px;line-height:1}
+.nav-item:hover{background:var(--subtle)}
+.nav-item.active{background:var(--accent-s);color:var(--accent);font-weight:600}
+.ni-no{font-family:var(--mono);font-size:11.5px;color:var(--ink3);width:20px;flex:0 0 20px}
+.nav-item.active .ni-no{color:var(--accent)}
+.ni-t{flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni-dot-btn{border:none;background:transparent;padding:6px;margin:-4px;cursor:pointer;display:flex;align-items:center;border-radius:6px}
+.ni-dot-btn:hover{background:rgba(0,0,0,.05)}
 
-/* ===== Cards & General ===== */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
-.card-h{display:flex;align-items:center;gap:8px;padding:11px 15px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:14px;font-weight:700;flex-wrap:wrap}
-.card-h .ico{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:7px;background:var(--brand-s);color:var(--brand);font-size:12px;font-weight:700}
-.card-h .hint{margin-left:auto;font-weight:400;font-size:12px;color:var(--ink3)}
-.card-b{padding:14px 16px}
+/* ===== Core Minimal Surfaces & Buttons ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:16px;overflow:hidden}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 18px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.card-h .muted{font-size:12px;font-weight:400;color:var(--ink3)}
+.card-b{padding:16px 18px}
 
 .btn{
-  border:1px solid var(--line);background:var(--panel);color:var(--ink);
-  font-size:13px;font-weight:600;padding:8px 13px;border-radius:10px;cursor:pointer;
-  min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  border:1px solid var(--line2);background:var(--surface);color:var(--ink);
+  font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;
+  min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
-.btn:active{transform:scale(.97)}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:hover{background:var(--subtle)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{opacity:.92}
 .btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.btn.warn{background:var(--warn-s);border-color:var(--warn-b);color:var(--warn)}
-.btn.err{background:var(--err-s);border-color:var(--err-b);color:var(--err)}
-.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.ghost:hover{background:var(--subtle);color:var(--ink)}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
 
-/* ===== HOME VIEW ===== */
-.hero{
-  background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 55%,#3b82f6 100%);
-  color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px;
+/* ===== VIEW 1: HOME (Calm, Clean, Airy!) ===== */
+.home-hero{padding:6px 2px 20px;display:flex;flex-direction:column;gap:14px}
+.home-hero h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.4px;line-height:1.3}
+.home-hero p{margin:0;font-size:14px;color:var(--ink2)}
+.home-cta{display:flex;gap:10px;flex-wrap:wrap}
+
+.day-sec{margin-bottom:14px}
+.day-row-h{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px 8px}
+.day-row-h b{font-size:14px;font-weight:700}
+.day-row-h span{font-size:12px;color:var(--ink3)}
+.p-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.p-row{
+  display:flex;align-items:center;gap:12px;padding:13px 16px;
+  border-bottom:1px solid var(--line);cursor:pointer;transition:background .12s;
 }
-html.dark .hero{background:linear-gradient(135deg,#142c57 0%,#1d4ed8 100%)}
-.hero h1{margin:0 0 6px;font-size:20px;line-height:1.3}
-.hero p{margin:0;font-size:13.5px;color:rgba(255,255,255,.9)}
-.hero-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.hbtn{border:none;background:#fff;color:#1d4ed8;font-weight:700;font-size:13.5px;padding:10px 15px;border-radius:11px;cursor:pointer;min-height:42px}
-.hbtn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32)}
+.p-row:last-child{border-bottom:none}
+.p-row:hover{background:var(--subtle)}
+.pr-no{font-family:var(--mono);font-size:12.5px;color:var(--ink3);width:22px}
+.pr-mid{flex:1;min-width:0}
+.pr-mid b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
+.pr-mid span{display:block;font-size:12px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-right{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);flex:0 0 auto}
 
-.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
-.day-card{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--panel2)}
-.day-card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
-.day-card-h b{font-size:14px;color:var(--brand)}
-.day-card p{margin:0 0 9px;font-size:12.5px;color:var(--ink2);line-height:1.55}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.p-chip{
-  border:1px solid var(--line);background:var(--panel);color:var(--ink);
-  border-radius:9px;padding:7px 10px;font-size:12.5px;font-weight:600;cursor:pointer;
-  min-height:36px;display:inline-flex;align-items:center;gap:5px;
+/* Clean Accordion */
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+details.fold summary{
+  padding:14px 18px;font-size:14px;font-weight:600;cursor:pointer;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;
 }
-.p-chip.s3{background:var(--ok-s);border-color:var(--ok-b);color:var(--ok)}
-.p-chip.s2{background:var(--warn-s);border-color:var(--warn-b);color:var(--warn)}
-.p-chip.s1{background:var(--brand-s);border-color:var(--brand-b);color:var(--brand)}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"展开";font-size:12px;font-weight:400;color:var(--ink3)}
+details.fold[open] summary::after{content:"收起"}
+.fold-b{padding:14px 18px;border-top:1px solid var(--line)}
 
-/* Knapsack Mobile-Safe Cards */
-.k-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
-.k-card{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--panel2);cursor:pointer}
-.k-card:hover{border-color:var(--brand)}
-.k-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
-.k-top b{color:var(--brand);font-size:14px}
-.k-dir{font-size:11px;padding:2px 7px;border-radius:999px;font-weight:700;background:var(--brand-s);color:var(--brand)}
-.k-card p{margin:0 0 6px;font-size:12.8px;color:var(--ink2)}
-.k-code{display:block;font-family:var(--mono);font-size:12px;background:var(--code-bg);color:var(--code-ink);border:1px solid var(--line);padding:6px 8px;border-radius:7px;overflow-x:auto;white-space:nowrap}
+.k-list{display:flex;flex-direction:column;gap:10px}
+.k-row{padding:11px 13px;border-radius:10px;background:var(--bg);cursor:pointer}
+.k-row:hover{background:var(--accent-s)}
+.k-row-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13.5px}
+.k-row-top b{color:var(--ink)}
+.k-row-top span{font-size:12px;color:var(--accent);font-weight:600}
+.k-row p{margin:0 0 6px;font-size:12.5px;color:var(--ink2)}
+.k-row code{display:block;padding:6px 9px;background:var(--surface);border:1px solid var(--line);overflow-x:auto;white-space:nowrap;font-size:12px}
 
-.syn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px}
-.syn-item{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--panel2)}
-.syn-item h4{margin:0 0 4px;font-size:13.5px;color:var(--brand)}
-.syn-item p{margin:0 0 7px;font-size:12.5px;color:var(--ink2);line-height:1.55}
-.syn-item pre{margin:0;padding:8px 10px;border-radius:8px;background:#161b22;color:#e6edf3;font:12px/1.55 var(--mono);overflow-x:auto}
+.syn-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.syn-box{padding:12px 14px;border-radius:10px;background:var(--bg)}
+.syn-box h4{margin:0 0 4px;font-size:13.5px}
+.syn-box p{margin:0 0 8px;font-size:12.5px;color:var(--ink2)}
+.syn-box pre{margin:0;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font:12px/1.55 var(--mono);overflow-x:auto;color:var(--code-ink)}
 
-/* ===== PROBLEM VIEW: Segmented 4-Tab Flow ===== */
-.p-head{margin-bottom:12px}
-.p-head-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.p-num{
-  font-family:var(--mono);font-size:20px;font-weight:800;color:var(--brand);
-  background:var(--brand-s);border:1px solid var(--brand-b);
-  width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 42px;
+/* ===== VIEW 2: PROBLEM PAGE (Clean Single Header + 4 Minimal Tabs) ===== */
+.p-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.p-h-left h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.3px;line-height:1.3}
+.p-h-sub{font-size:12.5px;color:var(--ink3);margin-top:4px}
+.st-cycle{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+  padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:34px;flex:0 0 auto;
 }
-.p-htitle{flex:1;min-width:180px}
-.p-htitle h1{margin:0;font-size:19px;line-height:1.25}
-.p-submeta{font-size:12px;color:var(--ink3);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.st-cycle:hover{border-color:var(--line2);color:var(--ink)}
 
-.st-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
-.st-opt{
-  border:1px solid var(--line);background:var(--panel);color:var(--ink2);
-  font-size:12px;font-weight:600;padding:7px 4px;border-radius:9px;cursor:pointer;text-align:center;min-height:36px;
-}
-.st-opt.on[data-v="0"]{background:var(--panel2);border-color:var(--line2);color:var(--ink)}
-.st-opt.on[data-v="1"]{background:var(--brand-s);border-color:var(--brand);color:var(--brand)}
-.st-opt.on[data-v="2"]{background:var(--warn-s);border-color:var(--warn);color:var(--warn)}
-.st-opt.on[data-v="3"]{background:var(--ok-s);border-color:var(--ok);color:var(--ok)}
-
+/* Clean Underline Tabs (NO boxed double-bar clutter!) */
 .seg-tabs{
-  position:sticky;top:0;z-index:30;background:var(--bg);padding:6px 0 10px;
-}
-.seg-inner{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;
-  box-shadow:var(--shadow);
+  position:sticky;top:0;z-index:30;background:var(--bg);
+  border-bottom:1px solid var(--line);margin:0 -4px 18px;padding:0 4px;
+  display:grid;grid-template-columns:repeat(4,1fr);
 }
 .seg-btn{
-  border:none;background:transparent;color:var(--ink2);font-size:13px;font-weight:700;
-  padding:9px 4px;border-radius:9px;cursor:pointer;min-height:40px;white-space:nowrap;
+  border:none;background:transparent;color:var(--ink3);
+  font-size:14px;font-weight:600;padding:11px 4px;cursor:pointer;
+  position:relative;transition:color .15s;
 }
-.seg-btn.active{background:var(--brand);color:#fff}
+.seg-btn.active{color:var(--accent)}
+.seg-btn.active::after{
+  content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2.5px;
+  background:var(--accent);border-radius:2px 2px 0 0;
+}
 
-.hook-box{
-  background:var(--warm);border:1px solid var(--warn-b);border-left:4px solid var(--warn);
-  border-radius:12px;padding:11px 14px;margin-bottom:10px;font-size:14.5px;font-weight:600;color:var(--ink);
+/* Unified Clean Summary Card (Replaces 3 loud colored boxes!) */
+.sum-lead{font-size:15.5px;font-weight:600;line-height:1.65;color:var(--ink);margin:0 0 14px}
+.sum-sec-lbl{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.5px;margin:0 0 6px}
+.memo-list{margin:0 0 14px;padding-left:18px;color:var(--ink2);font-size:14px}
+.memo-list li{margin-bottom:5px;line-height:1.6}
+.pit-inline{
+  padding:10px 12px;border-radius:10px;background:var(--err-s);
+  font-size:13.2px;color:var(--err);line-height:1.55;
 }
-.pitfall-box{
-  background:var(--err-s);border:1px solid var(--err-b);border-left:4px solid var(--err);
-  border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:13.2px;color:var(--err);
-}
-.memo-ul{margin:0;padding-left:20px}
-.memo-ul li{font-size:14px;font-weight:600;margin-bottom:6px;line-height:1.6}
-.memo-ul li:last-child{margin-bottom:0}
+.pit-inline b{font-weight:700}
 
-/* Visualizer */
-.viz-box{border:1px solid var(--brand-b);border-radius:12px;background:var(--panel);overflow:hidden;margin-bottom:14px}
-.viz-top{padding:10px 13px;background:var(--brand-s);border-bottom:1px solid var(--brand-b);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.viz-top b{font-size:13.5px;color:var(--brand)}
-.v-count{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--brand)}
-.viz-body{padding:13px 14px}
-.viz-title{font-size:14.5px;font-weight:700;margin-bottom:4px}
-.viz-desc{font-size:13px;color:var(--ink2);margin-bottom:9px;line-height:1.6}
+/* Clean Minimalist Visualizer */
+.viz-title{font-size:14.5px;font-weight:600;margin-bottom:4px}
+.viz-desc{font-size:13.5px;color:var(--ink2);margin-bottom:10px;line-height:1.6}
 .viz-formula{
-  font-family:var(--mono);font-size:12px;background:#161b22;color:#f0f6fc;
-  padding:6px 10px;border-radius:8px;margin-bottom:11px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;
+  font-family:var(--mono);font-size:12.5px;background:var(--subtle);color:var(--ink);
+  padding:7px 11px;border-radius:8px;margin-bottom:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;
 }
-.viz-stage{overflow-x:auto;padding:2px 0}
+.viz-stage{overflow-x:auto;padding:4px 0}
 .viz-bar{
-  display:grid;grid-template-columns:1fr 1fr auto auto;gap:6px;
-  padding:10px 12px;border-top:1px solid var(--line);background:var(--panel2);
+  display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;
+  padding:12px 16px;border-top:1px solid var(--line);background:var(--surface);
 }
 .vbtn{
-  border:1px solid var(--brand-b);background:var(--panel);color:var(--brand);
-  font-size:13px;font-weight:700;min-height:42px;padding:0 12px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--surface);color:var(--ink);
+  font-size:13px;font-weight:600;min-height:40px;padding:0 12px;border-radius:9px;cursor:pointer;
 }
-.vbtn.play{background:var(--brand);border-color:var(--brand);color:#fff}
-.vbtn:disabled{opacity:.38}
+.vbtn:hover{background:var(--subtle)}
+.vbtn.play{background:var(--accent);border-color:var(--accent);color:#fff}
+.vbtn:disabled{opacity:.35}
 
-/* Viz Renderers (Mobile 375px Safe!) */
-.arr-dir{font-size:12px;font-weight:700;color:var(--brand);margin-bottom:7px}
-.arr-row{display:flex;gap:4px;flex-wrap:wrap}
-.arr-cell{min-width:39px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);text-align:center;overflow:hidden}
-.arr-cell .ai{font-family:var(--mono);font-size:10px;background:var(--panel2);color:var(--ink3);padding:1px 3px;border-bottom:1px solid var(--line)}
-.arr-cell .av{font-family:var(--mono);font-size:13px;font-weight:700;padding:5px 3px}
-.arr-cell.inf .av{color:var(--ink3);opacity:.45;font-weight:400}
-.arr-cell.read{border-color:var(--brand);background:var(--brand-s)}
+/* Visualizer Primitives (Clean, Low-Saturation) */
+.arr-dir{font-size:12px;color:var(--ink3);margin-bottom:8px}
+.arr-row{display:flex;gap:5px;flex-wrap:wrap}
+.arr-cell{min-width:39px;border:1px solid var(--line2);border-radius:8px;background:var(--surface);text-align:center;overflow:hidden}
+.arr-cell .ai{font-family:var(--mono);font-size:10px;background:var(--subtle);color:var(--ink3);padding:1px 3px}
+.arr-cell .av{font-family:var(--mono);font-size:13px;font-weight:600;padding:5px 3px}
+.arr-cell.inf .av{color:var(--ink3);opacity:.4;font-weight:400}
+.arr-cell.read{border-color:var(--accent);background:var(--accent-s);color:var(--accent)}
 .arr-cell.write{border-color:var(--ok);background:var(--ok-s);color:var(--ok)}
 
 table.dp-grid{border-collapse:separate;border-spacing:3px;font-family:var(--mono);font-size:12.5px}
-table.dp-grid th{padding:3px 5px;color:var(--ink3);font-size:11px}
-table.dp-grid td{min-width:36px;height:32px;text-align:center;border:1.5px solid var(--line);border-radius:6px;background:var(--panel);position:relative;font-weight:700}
-table.dp-grid td.bdr{background:var(--panel2);color:var(--ink3);font-weight:400}
-table.dp-grid td.src{background:var(--brand-s);border-color:var(--brand);color:var(--brand)}
+table.dp-grid th{padding:3px 6px;color:var(--ink3);font-size:11px;font-weight:500}
+table.dp-grid td{min-width:36px;height:32px;text-align:center;border:1px solid var(--line);border-radius:6px;background:var(--surface);position:relative;font-weight:600}
+table.dp-grid td.bdr{background:var(--subtle);color:var(--ink3);font-weight:400;border-color:transparent}
+table.dp-grid td.src{background:var(--accent-s);border-color:var(--accent);color:var(--accent)}
 table.dp-grid td.cur{background:var(--ok-s);border-color:var(--ok);color:var(--ok)}
 table.dp-grid td.chosen{background:var(--warn-s);border-color:var(--warn);color:var(--warn)}
-.coin-b{position:absolute;top:0;right:2px;font-size:8px;color:var(--warn)}
+.coin-b{position:absolute;top:1px;right:3px;font-size:7px;color:var(--warn)}
 
-.gantt-wrap{display:flex;flex-direction:column;gap:9px;width:100%}
-.gantt-row{display:flex;align-items:center;gap:8px;width:100%}
-.gantt-lbl{width:46px;font-size:12px;font-weight:700;color:var(--ink2);flex:0 0 46px}
+.gantt-wrap{display:flex;flex-direction:column;gap:8px;width:100%}
+.gantt-row{display:flex;align-items:center;gap:8px}
+.gantt-lbl{width:40px;font-size:12px;color:var(--ink3);font-weight:600;flex:0 0 40px}
 .gantt-track{
-  position:relative;flex:1;min-width:0;height:36px;
-  background:repeating-linear-gradient(90deg,var(--panel2) 0,var(--panel2) calc(10% - 1px),var(--line) calc(10% - 1px),var(--line) 10%);
-  border:1px solid var(--line2);border-radius:8px;overflow:hidden;
+  position:relative;flex:1;min-width:0;height:34px;
+  background:repeating-linear-gradient(90deg,var(--subtle) 0,var(--subtle) calc(10% - 1px),var(--line) calc(10% - 1px),var(--line) 10%);
+  border:1px solid var(--line);border-radius:8px;overflow:hidden;
 }
-.gantt-bar{
-  position:absolute;top:3px;bottom:3px;border-radius:6px;color:#fff;font-size:11px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;
-}
-.gantt-bar.j1{background:#2563eb}.gantt-bar.j2{background:#059669}.gantt-bar.j3{background:#d97706}
-.gantt-bar.hl{box-shadow:inset 0 0 0 2px #fff, 0 0 0 2px #ef4444;z-index:2}
-.gantt-axis{display:flex;margin-left:54px;font-family:var(--mono);font-size:10.5px;color:var(--ink3);justify-content:space-between}
+.gantt-bar{position:absolute;top:3px;bottom:3px;border-radius:6px;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.gantt-bar.j1{background:#3b82f6}.gantt-bar.j2{background:#10b981}.gantt-bar.j3{background:#f59e0b}
+.gantt-bar.hl{box-shadow:inset 0 0 0 2px #fff;z-index:2}
+.gantt-axis{display:flex;margin-left:48px;font-family:var(--mono);font-size:10.5px;color:var(--ink3);justify-content:space-between}
 
-.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin-bottom:9px}
-.slot-box{border:1.5px solid var(--line);border-radius:9px;background:var(--panel);padding:5px;text-align:center}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-bottom:10px}
+.slot-box{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:6px;text-align:center}
 .slot-box.hit{border-color:var(--ok);background:var(--ok-s)}
 .slot-box.zero{border-color:var(--err-b);background:var(--err-s)}
 .slot-top{font-size:10.5px;color:var(--ink3);font-family:var(--mono)}
-.slot-val{font-size:12px;font-weight:700;margin:3px 0;min-height:18px}
-.slot-fa{font-size:10px;font-family:var(--mono);color:var(--brand);background:var(--brand-s);border-radius:4px;padding:1px 4px}
-.pen-bin{padding:8px 11px;border-radius:9px;background:var(--err-s);border:1px solid var(--err-b);font-size:12.5px;color:var(--err)}
+.slot-val{font-size:12px;font-weight:600;margin:3px 0;min-height:18px}
+.slot-fa{font-size:10px;font-family:var(--mono);color:var(--ink3)}
+.pen-bin{padding:8px 12px;border-radius:8px;background:var(--subtle);font-size:12.5px;color:var(--ink2)}
 
 .huf-pool{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
-.huf-node{padding:4px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);font-family:var(--mono);font-size:12px;font-weight:600}
-.huf-node.left{border-color:var(--brand);background:var(--brand-s);color:var(--brand)}
-.huf-node.right{border-color:#ea580c;background:var(--warn-s);color:#ea580c}
-.huf-node.created{border-color:var(--ok);background:var(--ok-s);color:var(--ok)}
+.huf-node{padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:12px}
+.huf-node.left{border-color:var(--accent);background:var(--accent-s);color:var(--accent);font-weight:600}
+.huf-node.right{border-color:var(--warn);background:var(--warn-s);color:var(--warn);font-weight:600}
+.huf-node.created{border-color:var(--ok);background:var(--ok-s);color:var(--ok);font-weight:600}
 .huf-log{display:flex;flex-wrap:wrap;gap:5px;font-size:11.5px}
-.huf-chip{padding:3px 7px;border-radius:6px;background:var(--panel2);color:var(--ink2);font-family:var(--mono)}
+.huf-chip{padding:3px 7px;border-radius:6px;background:var(--subtle);color:var(--ink2);font-family:var(--mono)}
 
 .bar-list{display:flex;flex-direction:column;gap:7px}
-.bar-row{display:flex;align-items:center;gap:7px;font-size:12px}
-.bar-lbl{width:92px;font-family:var(--mono);font-weight:600;flex:0 0 92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-track{flex:1;height:22px;background:var(--panel2);border-radius:6px;overflow:hidden}
-.bar-fill{height:100%;background:#93c5fd;border-radius:6px;transition:width .25s}
-.bar-row.act .bar-fill{background:var(--brand)}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.bar-lbl{width:88px;font-family:var(--mono);color:var(--ink2);flex:0 0 88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;height:20px;background:var(--subtle);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;background:#93c5fd;border-radius:5px;transition:width .25s}
+.bar-row.act .bar-fill{background:var(--accent)}
 .bar-row.best .bar-fill{background:var(--ok)}
-.bar-num{width:54px;text-align:right;font-family:var(--mono);font-weight:700}
+.bar-num{width:54px;text-align:right;font-family:var(--mono);font-weight:600}
 
 .pref-list{display:flex;flex-direction:column;gap:5px}
-.pref-row{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--panel);font-family:var(--mono);font-size:13px;flex-wrap:wrap}
+.pref-row{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-family:var(--mono);font-size:13px;flex-wrap:wrap}
 .pref-row.drop{background:var(--err-s);border-color:var(--err-b);color:var(--err);text-decoration:line-through}
-.pref-row.keep{background:var(--ok-s);border-color:var(--ok-b);color:var(--ok);font-weight:700}
-.pref-row.cmp{box-shadow:0 0 0 2px var(--brand)}
+.pref-row.keep{background:var(--ok-s);border-color:var(--ok-b);color:var(--ok);font-weight:600}
+.pref-row.cmp{border-color:var(--accent)}
 .pref-note{margin-left:auto;font-family:var(--sans);font-size:11.5px;text-decoration:none}
 
 .maze-grid{display:inline-grid;gap:5px}
-.mz-cell{width:46px;height:46px;border-radius:9px;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:14px;background:var(--panel)}
-.mz-cell.wall{background:#334155;border-color:#1e293b;color:#94a3b8}
-.mz-cell.step{background:var(--brand-s);border-color:var(--brand);color:var(--brand)}
+.mz-cell{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13.5px;background:var(--surface)}
+.mz-cell.wall{background:#374151;border-color:#374151;color:#9ca3af}
+.mz-cell.step{background:var(--accent-s);border-color:var(--accent);color:var(--accent)}
 .mz-cell.head{background:var(--ok);border-color:var(--ok);color:#fff}
 .mz-cell.pruned{background:var(--err);border-color:var(--err);color:#fff}
-.mz-ord{font-size:9.5px;line-height:1}
+.mz-ord{font-size:9px;line-height:1}
 
-.viz-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--ink3)}
-.lg-d{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-
-/* Accordion details */
-details.fold{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
-details.fold summary{padding:12px 15px;font-size:14px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;background:var(--panel2)}
-details.fold summary::-webkit-details-marker{display:none}
-.fold-body{padding:12px 15px;border-top:1px solid var(--line)}
-.step-item{padding:10px 0;border-bottom:1px dashed var(--line)}
-.step-item:last-child{border-bottom:none;padding-bottom:0}
-.step-item b.st-t{display:block;font-size:14px;color:var(--brand);margin-bottom:4px}
-.step-item p{margin:0 0 6px;font-size:13.5px;color:var(--ink2);line-height:1.65}
-.sample-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.sbox{border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.sbox .sh{padding:3px 9px;background:var(--panel2);font-size:11.5px;color:var(--ink3);font-weight:600;border-bottom:1px solid var(--line)}
-.sbox pre{margin:0;padding:8px 10px;font:12px/1.55 var(--mono);white-space:pre-wrap;background:var(--code-bg)}
-
-/* ===== TAB 2: MOBILE-FIRST CODE BLOCKS (Tap-to-Explain!) ===== */
-.code-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
-.blk-card{border:1px solid var(--line);border-left:4px solid var(--b1);border-radius:12px;background:var(--panel);margin-bottom:11px;overflow:hidden;box-shadow:var(--shadow)}
-.blk-card.b1{border-left-color:var(--b1)}
-.blk-card.b2{border-left-color:var(--b2)}
-.blk-card.b3{border-left-color:var(--b3)}
-.blk-card.b4{border-left-color:var(--b4)}
-.blk-ch{padding:9px 13px;background:var(--panel2);border-bottom:1px solid var(--line)}
-.blk-ch b{font-size:13.5px;display:block}
-.blk-ch span{font-size:12px;color:var(--ink2)}
+/* ===== TAB 2: ONE UNIFIED CLEAN CODE SHEET ===== */
+.code-sheet{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.code-sheet-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface);
+}
+.code-sheet-hint{font-size:12px;color:var(--ink3)}
+.blk-sep{
+  padding:7px 14px;background:var(--subtle);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-size:12px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;
+}
+.blk-sep:first-child{border-top:none}
+.blk-sep b{color:var(--ink);font-weight:600}
 .blk-lines{background:var(--code-bg);padding:6px 0;overflow-x:auto}
-.cline-wrap{border-bottom:1px solid transparent}
-.cline{display:flex;align-items:flex-start;padding:2px 10px 2px 4px;cursor:pointer}
-.cline:active,.cline.open{background:var(--brand-s)}
-.cn{flex:0 0 28px;text-align:right;padding-right:8px;color:var(--ink3);font:11.5px/1.7 var(--mono);user-select:none;opacity:.7}
-.ct{flex:1;white-space:pre;font:13px/1.7 var(--mono);color:var(--code-ink)}
-.c-ico{font-size:11px;margin-left:6px;opacity:.65;flex:0 0 auto;padding-top:3px}
+.cline-wrap{transition:background .12s}
+.cline{display:flex;align-items:center;padding:2px 12px 2px 6px;cursor:pointer}
+.cline:hover{background:rgba(37,99,235,.04)}
+.cline-wrap.open .cline{background:var(--accent-s)}
+.cn{flex:0 0 28px;text-align:right;padding-right:10px;color:var(--ink3);font:11.5px/1.75 var(--mono);user-select:none;opacity:.65}
+.ct{flex:1;white-space:pre;font:13px/1.75 var(--mono);color:var(--code-ink)}
+.c-dot{width:6px;height:6px;border-radius:50%;background:var(--accent-b);margin-left:8px;flex:0 0 6px}
+.cline-wrap.open .c-dot{background:var(--accent)}
 .c-exp{
-  display:none;margin:2px 10px 6px 32px;padding:6px 10px;border-radius:8px;
-  background:var(--brand-s);border:1px solid var(--brand-b);color:var(--ink);font-size:12.5px;line-height:1.5;
+  display:none;margin:2px 12px 6px 34px;padding:6px 10px;border-radius:7px;
+  background:var(--accent-s);color:var(--ink2);font-size:12.5px;line-height:1.5;
 }
 .cline-wrap.open .c-exp{display:block}
-.tok-com{color:#6e7781;font-style:italic}
+.tok-com{color:#8b949e;font-style:italic}
 .tok-str{color:#059669}
-.tok-pre{color:#9333ea}
+.tok-pre{color:#7c3aed}
 .tok-num{color:#0284c7}
-.tok-kw{color:#7c3aed;font-weight:600}
+.tok-kw{color:#6d28d9;font-weight:600}
 html.dark .tok-kw{color:#c084fc}
 html.dark .tok-str{color:#4ade80}
 html.dark .tok-num{color:#38bdf8}
-html.dark .tok-com{color:#8b949e}
 
-.tc-list{display:flex;flex-direction:column;gap:8px}
-.tc-item{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--panel2);font-size:12.5px}
-.tc-item pre{margin:4px 0;padding:6px 8px;border-radius:6px;background:var(--code-bg);font:12px/1.5 var(--mono);white-space:pre-wrap}
-
-/* ===== TAB 3: FRAGMENTED-TIME GAMES (Zero Phone Typing!) ===== */
-.game-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
-.gsw-btn{
-  border:1.5px solid var(--line);background:var(--panel);color:var(--ink2);
-  font-size:13px;font-weight:700;padding:10px 8px;border-radius:11px;cursor:pointer;min-height:44px;
-}
-.gsw-btn.active{border-color:var(--ok);background:var(--ok-s);color:var(--ok)}
+/* ===== TAB 3: FRAGMENTED PRACTICE (Clean & Focused) ===== */
+.mode-pill{display:inline-flex;background:var(--subtle);padding:3px;border-radius:10px;margin-bottom:14px}
+.mp-btn{border:none;background:transparent;color:var(--ink2);font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;min-height:36px}
+.mp-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.07)}
 
 .tap-code{
   background:var(--code-bg);border:1px solid var(--line);border-radius:12px;
-  padding:12px 10px;font:12.5px/1.95 var(--mono);overflow-x:auto;white-space:pre;color:var(--code-ink);
+  padding:14px 12px;font:12.5px/2.0 var(--mono);overflow-x:auto;white-space:pre;color:var(--code-ink);
 }
 .slot-pill{
-  display:inline-flex;align-items:center;gap:4px;
-  padding:2px 9px;border-radius:7px;border:2px dashed var(--brand);background:var(--brand-s);
-  color:var(--brand);font-weight:700;cursor:pointer;vertical-align:baseline;min-height:28px;
+  display:inline-flex;align-items:center;padding:1px 9px;border-radius:6px;
+  border:1.5px solid var(--accent-b);background:var(--accent-s);color:var(--accent);
+  font-weight:600;cursor:pointer;vertical-align:baseline;min-height:26px;
 }
-.slot-pill.focus{border-style:solid;box-shadow:0 0 0 3px rgba(37,99,235,.22)}
-.slot-pill.filled{border-style:solid;background:var(--panel);color:var(--ink);border-color:var(--brand)}
+.slot-pill.focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.slot-pill.filled{background:var(--surface);color:var(--ink);border-color:var(--line2)}
 .slot-pill.right{background:var(--ok-s);border-color:var(--ok);color:var(--ok)}
 .slot-pill.wrong{background:var(--err-s);border-color:var(--err);color:var(--err)}
 
-.chip-bank{
-  margin-top:12px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
-}
-.chip-bank-h{font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:8px;display:flex;justify-content:space-between}
+.chip-bank{margin-top:14px}
+.chip-bank-h{font-size:12.5px;color:var(--ink2);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .chip-list{display:flex;flex-direction:column;gap:7px}
 .code-chip{
-  border:1.5px solid var(--line2);background:var(--panel2);color:var(--ink);
-  font:12.5px/1.45 var(--mono);padding:10px 12px;border-radius:10px;cursor:pointer;
-  text-align:left;min-height:44px;word-break:break-all;transition:all .15s;
+  border:1px solid var(--line2);background:var(--surface);color:var(--ink);
+  font:12.5px/1.45 var(--mono);padding:11px 13px;border-radius:10px;cursor:pointer;
+  text-align:left;min-height:44px;word-break:break-all;transition:border-color .15s,background .15s;
 }
-.code-chip:active{transform:scale(.98)}
-.code-chip.used{opacity:.35;pointer-events:none;text-decoration:line-through}
-.trap-feedback{
-  margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.6;
-}
-.trap-feedback.ok{background:var(--ok-s);border:1px solid var(--ok-b);color:var(--ok)}
-.trap-feedback.bad{background:var(--err-s);border:1px solid var(--err-b);color:var(--err)}
+.code-chip:hover{border-color:var(--accent);background:var(--accent-s)}
+.code-chip.used{opacity:.3;pointer-events:none;text-decoration:line-through}
+.fb-box{margin-top:12px;padding:11px 14px;border-radius:10px;font-size:13px;line-height:1.6}
+.fb-box.ok{background:var(--ok-s);color:var(--ok)}
+.fb-box.bad{background:var(--err-s);color:var(--err)}
 
-/* Parsons Ordering Game */
 .parson-list{display:flex;flex-direction:column;gap:8px}
-.p-blk{
-  border:1.5px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px;
-  display:flex;align-items:center;gap:10px;
-}
+.p-blk{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:11px 13px;display:flex;align-items:center;gap:10px}
 .p-blk.right{border-color:var(--ok);background:var(--ok-s)}
 .p-blk.wrong{border-color:var(--err);background:var(--err-s)}
 .p-blk-body{flex:1;min-width:0}
-.p-blk-body b{font-size:13.5px;display:block;margin-bottom:3px}
-.p-blk-body pre{margin:0;font:11.5px/1.45 var(--mono);color:var(--ink2);white-space:pre-wrap;overflow:hidden}
-.p-arrows{display:flex;flex-direction:column;gap:5px;flex:0 0 38px}
-.arr-btn{
-  border:1px solid var(--line2);background:var(--panel2);color:var(--ink);
-  height:36px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;
-}
+.p-blk-body b{font-size:13.5px;display:block;margin-bottom:4px}
+.p-blk-body pre{margin:0;font:11.5px/1.45 var(--mono);color:var(--ink2);white-space:pre-wrap}
+.p-arrows{display:flex;flex-direction:column;gap:4px;flex:0 0 36px}
+.arr-btn{border:1px solid var(--line);background:var(--subtle);color:var(--ink);height:34px;border-radius:8px;font-size:14px;cursor:pointer}
 
-/* ===== TAB 4: DESKTOP BLIND EDITOR ===== */
+/* ===== TAB 4: BLIND EDITOR ===== */
 .ed-split{display:grid;grid-template-columns:1fr;gap:10px}
 .ed-split.peek-on{grid-template-columns:1fr 1fr}
-.code-ta{
-  width:100%;min-height:260px;padding:12px;border:1.5px solid var(--line);border-radius:10px;
-  font:14px/1.65 var(--mono);color:var(--ink);background:var(--code-bg);outline:none;resize:vertical;
-}
-.peek-panel{display:none;border:1.5px solid var(--brand-b);border-radius:10px;background:var(--panel2);overflow:auto;max-height:320px}
+.code-ta{width:100%;min-height:260px;padding:12px;border:1px solid var(--line2);border-radius:10px;font:13.5px/1.65 var(--mono);color:var(--ink);background:var(--surface);outline:none;resize:vertical}
+.code-ta:focus{border-color:var(--accent)}
+.peek-panel{display:none;border:1px solid var(--line);border-radius:10px;background:var(--code-bg);overflow:auto;max-height:320px}
 .ed-split.peek-on .peek-panel{display:block}
-.peek-panel pre{margin:0;padding:10px;font:12.5px/1.6 var(--mono);white-space:pre;color:var(--code-ink)}
-.stdin-ta{width:100%;min-height:84px;padding:9px;border:1px solid var(--line);border-radius:9px;font:14px/1.5 var(--mono);background:var(--panel);color:var(--ink)}
-.out-pre{margin:0;min-height:84px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font:12.5px/1.55 var(--mono);white-space:pre-wrap}
+.peek-panel pre{margin:0;padding:12px;font:12.5px/1.6 var(--mono);white-space:pre;color:var(--code-ink)}
+.stdin-ta{width:100%;min-height:82px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:13.5px/1.5 var(--mono);background:var(--surface);color:var(--ink)}
+.out-pre{margin:0;min-height:82px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--subtle);font:12.5px/1.55 var(--mono);white-space:pre-wrap}
 .out-pre.ac{background:var(--ok-s);border-color:var(--ok-b);color:var(--ok)}
 .out-pre.wa{background:var(--err-s);border-color:var(--err-b);color:var(--err)}
 
-/* ===== VIEW 3: FLASHCARDS (Fragmented Time Killer!) ===== */
-.fc-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.fc-pill{
-  border:1px solid var(--line);background:var(--panel);color:var(--ink2);
-  padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:36px;
-}
-.fc-pill.active{background:var(--brand);border-color:var(--brand);color:#fff}
+/* ===== VIEW 3: FLASHCARDS (Serene Anki Style) ===== */
+.fc-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.fc-pill{border:1px solid var(--line);background:var(--surface);color:var(--ink2);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:500;cursor:pointer;min-height:34px}
+.fc-pill.active{background:var(--ink);border-color:var(--ink);color:var(--surface);font-weight:600}
 .fc-card{
-  background:var(--panel);border:1.5px solid var(--line);border-radius:18px;
-  box-shadow:var(--shadow);min-height:340px;padding:20px 18px;cursor:pointer;
-  display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  min-height:340px;padding:24px 20px;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:space-between;
 }
-.fc-card.flipped{border-color:var(--brand)}
-.fc-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-bottom:12px}
-.fc-front-main{text-align:center;padding:24px 6px}
-.fc-front-main .fc-no{font-family:var(--mono);font-size:14px;color:var(--brand);font-weight:800;background:var(--brand-s);padding:3px 12px;border-radius:999px;display:inline-block;margin-bottom:10px}
-.fc-front-main h2{margin:0 0 10px;font-size:23px}
-.fc-front-main p{margin:0 auto;max-width:440px;font-size:14.5px;color:var(--ink2)}
-.fc-tap-hint{text-align:center;font-size:12.5px;color:var(--brand);font-weight:700;padding-top:12px;border-top:1px dashed var(--line)}
-.fc-back-code{margin:8px 0 0;padding:10px;border-radius:10px;background:#161b22;color:#e6edf3;font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-x:auto}
+.fc-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink3);margin-bottom:16px}
+.fc-front{text-align:center;padding:28px 8px}
+.fc-front .fc-no{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-bottom:8px;display:block}
+.fc-front h2{margin:0 0 8px;font-size:24px;letter-spacing:-.3px}
+.fc-front .fc-en{font-size:14px;color:var(--ink3);margin:0 0 22px}
+.fc-q{font-size:13.5px;color:var(--ink2);line-height:1.8}
+.fc-hint{text-align:center;font-size:12.5px;color:var(--accent);font-weight:600;padding-top:14px;border-top:1px solid var(--line)}
+.fc-code{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--code-bg);border:1px solid var(--line);color:var(--code-ink);font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-x:auto}
 .fc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.fc-act{min-height:52px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;border:1.5px solid}
-.fc-act.again{background:var(--err-s);border-color:var(--err-b);color:var(--err)}
+.fc-act{min-height:48px;border-radius:12px;font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid}
+.fc-act.again{background:var(--surface);border-color:var(--line2);color:var(--err)}
 .fc-act.good{background:var(--ok);border-color:var(--ok);color:#fff}
 
-/* ===== VIEW 4: CRAM SHEET & SYNC ===== */
-.cram-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);margin-bottom:10px}
-.cram-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.cram-top b{font-size:15px;color:var(--brand);cursor:pointer}
-.cram-pit{font-size:13px;color:var(--err);background:var(--err-s);padding:6px 10px;border-radius:8px;margin:6px 0}
-.cram-code{margin:6px 0 0;padding:8px 10px;border-radius:8px;background:#161b22;color:#f0f6fc;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-x:auto}
-.sync-box{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* ===== VIEW 4: CRAM SHEET ===== */
+.cram-item{padding:14px 16px;border-bottom:1px solid var(--line)}
+.cram-item:last-child{border-bottom:none}
+.cram-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.cram-top b{font-size:14.5px;cursor:pointer;color:var(--ink)}
+.cram-top b:hover{color:var(--accent)}
+.cram-code{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:var(--code-bg);border:1px solid var(--line);color:var(--code-ink);font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-x:auto}
 
-.p-foot-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.p-foot-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.sample-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sbox{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sbox .sh{padding:4px 10px;background:var(--subtle);font-size:11.5px;color:var(--ink3);font-weight:600}
+.sbox pre{margin:0;padding:8px 10px;font:12px/1.55 var(--mono);white-space:pre-wrap;background:var(--code-bg)}
+.step-item{padding:10px 0;border-bottom:1px solid var(--line)}
+.step-item:last-child{border-bottom:none;padding-bottom:0}
+.step-item b{display:block;font-size:14px;margin-bottom:4px}
+.step-item p{margin:0 0 6px;font-size:13.5px;color:var(--ink2);line-height:1.65}
 
-/* ===== Responsive Breakpoint (< 960px = Mobile App Mode!) ===== */
+/* ===== Responsive (< 960px = Mobile App Mode) ===== */
 @media (max-width:960px){
   .m-top{display:flex}
   .m-bot{display:grid}
-  #side{transform:translateX(-100%);width:84vw;max-width:320px}
+  #side{transform:translateX(-100%);width:82vw;max-width:300px}
   #side.open{transform:translateX(0)}
   #backdrop.show{display:block}
-  #main{margin-left:0;padding:12px 12px calc(var(--nav-h) + 26px + env(safe-area-inset-bottom))}
+  #main{margin-left:0;padding:16px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom))}
   .seg-tabs{top:var(--top-h)}
   .ed-split.peek-on,.sample-2{grid-template-columns:1fr}
   .code-ta,.stdin-ta,#q{font-size:16px}
 }
 @media print{
-  #side,.m-top,.m-bot,.viz-bar,.seg-tabs,.p-foot-nav,.hero-btns,.sync-box{display:none!important}
+  #side,.m-top,.m-bot,.viz-bar,.seg-tabs,.p-foot-nav,.home-cta{display:none!important}
   #main{margin:0!important;padding:0!important;max-width:none!important}
   body{background:#fff;color:#000}
-  .cram-code{background:#f8fafc!important;color:#000!important;border:1px solid #cbd5e1}
 }
 </style>
 </head>
 <body>
 <div class="m-top">
-  <button class="icon-btn" id="mMenuBtn" type="button">☰ 17题</button>
-  <div class="m-top-title" id="mTopTitle">算法 7 天通关</div>
-  <button class="icon-btn" id="mDarkBtn" type="button" title="切换护眼夜间模式">🌙</button>
-  <span id="mProgBadge" style="font-size:12px;font-weight:800;color:var(--brand);background:var(--brand-s);padding:4px 8px;border-radius:8px">0/17</span>
+  <button class="ic-btn" id="mMenuBtn" type="button" aria-label="目录">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  </button>
+  <div class="m-top-title" id="mTopTitle">7 天冲刺路线</div>
+  <span id="mProgBadge" style="font-family:var(--mono);font-size:12px;color:var(--ink3);margin-right:2px">0/17</span>
+  <button class="ic-btn" id="mDarkBtn" type="button" aria-label="切换夜间模式"></button>
 </div>
 <div id="backdrop"></div>
 
 <div id="app">
 <aside id="side">
   <div class="s-head">
-    <div class="s-row">
-      <b>算法备考 · 7天通关</b>
-      <button class="icon-btn" id="dDarkBtn" style="height:30px;min-width:32px;font-size:13px" type="button" title="夜间模式">🌙</button>
+    <div class="s-brand">
+      <b>算法备考 · 17 题</b>
+      <button class="ic-btn" id="dDarkBtn" style="width:32px;height:32px" type="button" aria-label="切换夜间模式"></button>
     </div>
-    <div class="prog-meta"><span id="progText">已过关 0 / 17</span><span id="progDetail">盲写 0 · 填空 0</span></div>
+    <div class="s-prog-row"><span id="progText">已过关 0 / 17</span><span id="progDetail">AC 0</span></div>
     <div class="prog-bar">
       <div class="prog-seg s3" id="ps3" style="width:0"></div>
       <div class="prog-seg s2" id="ps2" style="width:0"></div>
       <div class="prog-seg s1" id="ps1" style="width:0"></div>
     </div>
   </div>
-  <div class="s-nav-modes">
-    <button class="snm-btn active" data-navview="home" type="button">📅 路线</button>
-    <button class="snm-btn" data-navview="flash" type="button">⚡ 闪卡</button>
-    <button class="snm-btn" data-navview="cram" type="button">🚀 小抄</button>
+  <div class="s-links">
+    <button class="sl-btn active" data-navview="home" type="button">路线</button>
+    <button class="sl-btn" data-navview="flash" type="button">闪卡</button>
+    <button class="sl-btn" data-navview="cram" type="button">小抄</button>
   </div>
-  <div class="s-tabs">
-    <button class="s-tab active" data-order="day" type="button">7天冲刺</button>
-    <button class="s-tab" data-order="family" type="button">5大家族</button>
-    <button class="s-tab" data-order="orig" type="button">原题号</button>
-  </div>
-  <div class="s-filter">
-    <input id="q" type="search" placeholder="搜题名 / 关键词">
-    <button class="todo-btn" id="todoBtn" type="button">未通关</button>
+  <div class="s-ctrl">
+    <div class="s-order">
+      <button class="so-btn active" data-order="day" type="button">7天顺序</button>
+      <button class="so-btn" data-order="family" type="button">5大家族</button>
+      <button class="so-btn" data-order="orig" type="button">原题号</button>
+    </div>
+    <div class="s-search">
+      <input id="q" type="search" placeholder="搜索题名或关键词">
+      <button class="f-btn" id="todoBtn" type="button">未通关</button>
+    </div>
   </div>
   <nav id="nav"></nav>
 </aside>
@@ -561,11 +526,23 @@ html.dark .tok-com{color:#8b949e}
 <main id="main"></main>
 </div>
 
-<nav class="m-bot" id="mBot">
-  <button class="mb-btn active" data-mb="home" type="button"><span class="mi">📅</span><span>路线</span></button>
-  <button class="mb-btn" data-mb="problem" type="button"><span class="mi">📖</span><span>学题</span></button>
-  <button class="mb-btn" data-mb="flash" type="button"><span class="mi">⚡</span><span>闪卡</span></button>
-  <button class="mb-btn" data-mb="cram" type="button"><span class="mi">🚀</span><span>小抄</span></button>
+<nav class="m-bot">
+  <button class="mb-btn active" data-mb="home" type="button">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <span>路线</span>
+  </button>
+  <button class="mb-btn" data-mb="problem" type="button">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>学题</span>
+  </button>
+  <button class="mb-btn" data-mb="flash" type="button">
+    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    <span>闪卡</span>
+  </button>
+  <button class="mb-btn" data-mb="cram" type="button">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span>小抄</span>
+  </button>
 </nav>
 
 <script>
@@ -574,25 +551,22 @@ const VIZ_DATA = {"p1": {"kind": "array1d", "label": "金额 j", "steps": [{"tit
 const DISTRACTORS = {"p1": [{"code": "for (int j = w; j <= m; j++)", "why": "正序会让同一礼包被反复拿多次，0/1 背包必须倒序！"}, {"code": "f[j] = 0;", "why": "求最小值不能初始化成 0，否则 min(0, ...) 永远是 0！"}, {"code": "if (f[m] == 1e9)", "why": "不能用 == 1e9，万一算出 1e9+2 会误判成有解，必须用 >= 1e9！"}], "p2": [{"code": "cin >> n >> m;", "why": "少了 while 循环，多组数据只能过第一组！"}, {"code": "dp[i][j] = min(dp[i - 1][j], dp[i][j - 1]) + v;", "why": "题目求最多捡多少硬币，应该取 max 不是 min！"}, {"code": "int v = ch;", "why": "字符 '1' 的 ASCII 码是 49，必须减 '0' 才是数字 1！"}], "p3": [{"code": "for (int i = 1; i <= n; i++)", "why": "Floyd 最外层必须是中转点 k，写 i 会漏掉间接连通！"}, {"code": "g[i][j] = hit(i, j);", "why": "漏了 i == j，查询 (3, 3) 自己连自己会错判成 NOT CONNECTED！"}, {"code": "if (d1 * d2 <= 0 && d3 * d4 <= 0) return true;", "why": "共线但不重叠时叉积也是 0，不能直接用 <= 0，必须配合 onSeg！"}], "p4": [{"code": "for (int j = w; j <= S; j++)", "why": "正序会把同一件物品重复用多次（2 件重量 2 会错凑出 6）！"}, {"code": "f[0] = 0;", "why": "f[0] 是唯一亮着的起点灯泡，设成 0 后面全亮不起来！"}, {"code": "if (f[n])", "why": "目标重量是 S 不是物品数 n，要检查 f[S]！"}], "p5": [{"code": "if (a[i] == b[j])", "why": "string 从 0 开始、DP 从 1 开始，写 a[i]==b[j] 错位一格全错！"}, {"code": "dp[i][j] = dp[i - 1][j - 1] + 1;", "why": "两个字符相等时不需要操作，不要多加 1！"}, {"code": "for (int i = 0; i <= n; i++) dp[i][0] = 0;", "why": "A 的前 i 个字符变空串需要删 i 次，dp[i][0] 必须等于 i！"}], "p6": [{"code": "for (int j = 1; j <= n; j++)", "why": "输入是上三角矩阵，内层 j 必须从 i + 1 开始读！"}, {"code": "f[1] = 1e9;", "why": "起点 1 号站本来就在船上，花费是 0，不是无穷大！"}, {"code": "f[j] = max(f[j], f[i] + r[i][j]);", "why": "题目求最少租金，要取 min 不是 max！"}], "p7": [{"code": "for (int i = 1; i <= n; i++)", "why": "正推 DP 会还原出字典序最大的方案（样例错输 4 而非 2 3）！"}, {"code": "if (c >= w[i] && dp[i + 1][c - w[i]] + v[i] > dp[i][c])", "why": "不可能严格大于最优值，还原条件必须是 == 才说明可以选它！"}, {"code": "for (int c = 0; c <= M; c++) dp[0][c] = 0;", "why": "倒推的边界在最底部 dp[n + 1][c]，不是第 0 层！"}], "p8": [{"code": "for (int j = 100; j >= k; j--)", "why": "倒序是 0/1 背包（每种长度限 1 块），木块长度可重复必须正序！"}, {"code": "f[0] = 0;", "why": "计数 DP 起点必须是 f[0] = 1，写 0 全表都是 0！"}, {"code": "f[j] = max(f[j], f[j - k] + 1);", "why": "本题求方案总数不是最大价值，用累加 +=！"}], "p9": [{"code": "for (int c = x; c <= S; c++)", "why": "每个数字互不相同只能选一次，容量 c 必须倒序！"}, {"code": "if (A == 0) return x;", "why": "题目规定素数价值是 x % 10（个位数），不是 x 本身！"}, {"code": "if (d * d == x) C += 2;", "why": "完全平方数的平方根只算 1 个约数，加 2 会算重！"}], "p10": [{"code": "g[i][j] = 0;", "why": "无边的地方不能留 0，否则 0 元假边会被 Prim 立刻选走！"}, {"code": "g[a][b] = w;", "why": "这是无向图，只存单向会漏掉反方向的边！"}, {"code": "for (int j = 0; j < n; j++) if (inTree[j])", "why": "j 必须是还没入树的点 !inTree[j]，不然就在树内自己连自己成环了！"}], "p11": [{"code": "if (parent[j] == -1 && (a == -1 || w[j] <= w[a])) a = j;", "why": "写 <= 会在权值相等时选排在后面的节点，违背“靠前为左孩子”规则！"}, {"code": "lc[i] = b; rc[i] = a;", "why": "题目规定最小的 a 当左孩子(0)，次小的 b 当右孩子(1)，不能写反！"}, {"code": "for (int i = 0; i < n; i++)", "why": "新父节点编号要紧跟在 n 个叶子后面，从 n 到 2n-2！"}], "p12": [{"code": "bool cmp(Task x, Task y) { return x.d < y.d; }", "why": "不能按截止时间 d 排！必须按罚款 w 从大到小排！"}, {"code": "else fa[pos] = pos + 1;", "why": "pos 被占后应指向它左边更早的空位 pos - 1，不是 pos + 1！"}, {"code": "if (pos != 0) ans += a[i].w;", "why": "pos == 0 才代表找不到空位需要认罚！"}], "p13": [{"code": "int s = 0;", "why": "必须从工件上一道工序结束时刻 lastTime[j] 开始试，从 0 会工序重叠！"}, {"code": "lastTime[j] = s;", "why": "完成时刻是起点加上耗时 s + cost，不是起点 s！"}, {"code": "int k = stepCnt[j];", "why": "每次出现该工件号，工序计数必须先 ++stepCnt[j] 递增！"}], "p14": [{"code": "else if (n % 3 == 1) { cnt3 = n / 3; extra = 1; }", "why": "余 1 绝不能留 1！n=4 会错算成 3 而不是 4！"}, {"code": "for (int i = 0; i < (int)ans.size(); i++) cout << ans[i];", "why": "大整数个位存在 ans[0]，正序输出数字全反了！"}, {"code": "a[i] = cur / 10;", "why": "本位留个位 cur % 10，进位才是 cur / 10，别写反！"}], "p15": [{"code": "cin >> n >> m >> a >> b >> p >> q;", "why": "头号大坑！样例实测第一个数是次数 m，第二个才是原料 n！"}, {"code": "cout << best << endl;", "why": "题目明确要求保留 5 位小数，必须用 fixed << setprecision(5)！"}, {"code": "for (int i = 0; i < k; i++) { sum += a * w; w *= p; }", "why": "损耗率是 p，做完一轮剩下的是 (1 - p) 倍，不是 p 倍！"}], "p16": [{"code": "while (cin >> n)", "why": "遇到 n = 0 要结束，漏掉 && n != 0 会多处理一行！"}, {"code": "if (i + 1 < (int)v.size() && v[i + 1].find(v[i]) != string::npos)", "why": "!= npos 是判断“包含子串”，判断“前缀”必须要求出现位置 == 0！"}, {"code": "vector<string> st;", "why": "vector 不会自动去重也不会排序，用 set<string> 一步搞定两件事！"}], "p17": [{"code": "vis[nr][nc] = true;", "why": "回溯撤销脚印必须改回 false，写 true 会永久锁死这个格子！"}, {"code": "if (flood(r, c) > tot - step) return false;", "why": "摸得到的格子“少于”剩余步数才是死路，符号写反了！"}, {"code": "else                     { tot++; }", "why": "样例 1 的字符 'S' 不是可走格，非 P 非 E 必须统一改成墙 'X'！"}]};
 
 const DAYS_INFO = [
-  {day:1, title:"Day 1 · 破冰建立信心", desc:"全套最短的 3 道 15 行 DP 题，半小时上手！"},
-  {day:2, title:"Day 2 · 背包五连击", desc:"一套两层循环连刷 4 题，直接拿下近 1/3 题库！"},
-  {day:3, title:"Day 3 · 模拟与数学贪心", desc:"顺着人话写，重点防 P15 先 m 后 n 的坑。"},
-  {day:4, title:"Day 4 · 经典贪心与树", desc:"Prim / 哈夫曼 / 任务调度，全是死套路模板。"},
-  {day:5, title:"Day 5 · 最后 3 块硬骨头", desc:"编辑距离、吸管连通(禁 y1)、寻宝剪枝(S 当墙)。"}
+  {day:1, title:"Day 1 · 零基础破冰", desc:"3 道最短的 15 行入门 DP"},
+  {day:2, title:"Day 2 · 背包五连击", desc:"一套两层循环连刷 4 题"},
+  {day:3, title:"Day 3 · 模拟与数学贪心", desc:"顺着题意翻译成代码"},
+  {day:4, title:"Day 4 · 经典贪心与树", desc:"Prim · 哈夫曼 · 任务调度"},
+  {day:5, title:"Day 5 · 最后 3 块硬骨头", desc:"编辑距离 · 吸管连通 · 寻宝"}
 ];
-const STATUS_META = [
-  {v:0, ico:"⬜", lbl:"未学"},
-  {v:1, ico:"🟦", lbl:"看懂"},
-  {v:2, ico:"🟨", lbl:"碎片过"},
-  {v:3, ico:"🟩", lbl:"盲写AC"}
-];
+const STATUS_LBL = ["未学", "看懂", "刷过", "盲写 AC"];
+const MOON_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const SUN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
 
 const state = {
-  view: "home",          // home | problem | flash | cram
+  view: "home",
   curId: localStorage.getItem("algo17_last_p") || "p6",
-  pTab: "learn",         // learn | code | game | blind
-  gameMode: "tap",       // tap | parsons | type
-  inlineCom: false,      // mobile-clean tap-to-explain by default!
+  pTab: "learn",       // learn | code | game | blind
+  gameMode: "tap",     // tap | parsons
+  inlineCom: false,
   order: "day",
   search: "",
   onlyTodo: false,
@@ -601,26 +575,25 @@ const state = {
   vizStep: {},
   vizTimer: null,
   status: JSON.parse(localStorage.getItem("algo17_status_v2") || "{}"),
-  fcFilter: "all",       // all | todo | d1..d5
+  fcFilter: "all",
   fcQueue: [],
-  fcIdx: 0,
   fcFlipped: false,
   fcDone: 0
 };
 const byId = Object.fromEntries(PROBLEMS.map(p => [p.id, p]));
 
-/* ===== Theme (Dark Mode for Dorm Bedtime!) ===== */
+/* Theme */
 function applyTheme(isDark){
   document.documentElement.classList.toggle("dark", isDark);
   localStorage.setItem("algo17_dark", isDark ? "1" : "0");
-  document.getElementById("mDarkBtn").textContent = isDark ? "☀️" : "🌙";
-  document.getElementById("dDarkBtn").textContent = isDark ? "☀️" : "🌙";
+  document.getElementById("mDarkBtn").innerHTML = isDark ? SUN_SVG : MOON_SVG;
+  document.getElementById("dDarkBtn").innerHTML = isDark ? SUN_SVG : MOON_SVG;
 }
 applyTheme(localStorage.getItem("algo17_dark") === "1");
 document.getElementById("mDarkBtn").onclick = () => applyTheme(!document.documentElement.classList.contains("dark"));
 document.getElementById("dDarkBtn").onclick = () => applyTheme(!document.documentElement.classList.contains("dark"));
 
-/* ===== Helpers ===== */
+/* Helpers */
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function fullCode(p){ return p.blocks.map(b => b.code).join("\n"); }
 function getSt(id){ return state.status[id] || 0; }
@@ -630,7 +603,8 @@ function setSt(id, v){
   updateProgress();
   renderNav();
   if (state.view === "problem" && state.curId === id){
-    document.querySelectorAll(".st-opt").forEach(b => b.classList.toggle("on", Number(b.dataset.v) === v));
+    const btn = document.getElementById("stCycleBtn");
+    if (btn) btn.innerHTML = `<span class="sdot s${v}"></span>${STATUS_LBL[v]}`;
   } else if (state.view === "home") renderHome();
 }
 function getOrderedList(){
@@ -662,7 +636,6 @@ function hlCpp(src){
   return out;
 }
 function splitLineComment(line){
-  // Safely split trailing // comment outside quotes
   let inS = false, inC = false;
   for (let i = 0; i < line.length - 1; i++){
     const ch = line[i];
@@ -676,13 +649,21 @@ function splitLineComment(line){
   return { code: line, comment: "" };
 }
 function normCode(s){ return s.replace(/\s+/g,"").replace(/;$/,""); }
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 function updateProgress(){
   let c1=0, c2=0, c3=0;
   PROBLEMS.forEach(p => { const s=getSt(p.id); if(s===1)c1++; else if(s===2)c2++; else if(s===3)c3++; });
   const done = c2 + c3, tot = PROBLEMS.length;
   document.getElementById("progText").textContent = `已过关 ${done} / ${tot}`;
-  document.getElementById("progDetail").textContent = `盲写 ${c3} · 碎片 ${c2}`;
+  document.getElementById("progDetail").textContent = `AC ${c3}`;
   document.getElementById("mProgBadge").textContent = `${done}/${tot}`;
   document.getElementById("ps3").style.width = (c3/tot*100) + "%";
   document.getElementById("ps2").style.width = (c2/tot*100) + "%";
@@ -691,15 +672,12 @@ function updateProgress(){
 
 function syncChrome(){
   document.querySelectorAll(".mb-btn").forEach(b => b.classList.toggle("active", b.dataset.mb === state.view));
-  document.querySelectorAll(".snm-btn").forEach(b => b.classList.toggle("active", b.dataset.navview === state.view));
-  const titleEl = document.getElementById("mTopTitle");
-  if (state.view === "home") titleEl.textContent = "📅 7 天冲刺路线";
-  else if (state.view === "flash") titleEl.textContent = "⚡ 零碎时间闪卡";
-  else if (state.view === "cram") titleEl.textContent = "🚀 考前 10 分钟小抄";
-  else {
-    const p = byId[state.curId];
-    titleEl.textContent = `${String(p.no).padStart(2,"0")} ${p.zh}`;
-  }
+  document.querySelectorAll(".sl-btn").forEach(b => b.classList.toggle("active", b.dataset.navview === state.view));
+  const t = document.getElementById("mTopTitle");
+  if (state.view === "home") t.textContent = "7 天冲刺路线";
+  else if (state.view === "flash") t.textContent = "零碎时间闪卡";
+  else if (state.view === "cram") t.textContent = "考前 10 分钟小抄";
+  else { const p = byId[state.curId]; t.textContent = `${String(p.no).padStart(2,"0")} ${p.zh}`; }
 }
 
 function renderNav(){
@@ -712,26 +690,23 @@ function renderNav(){
   });
   let html = "", lastGrp = "";
   list.forEach(p => {
-    let grp = state.order === "day" ? `Day ${p.day} 冲刺`
+    let grp = state.order === "day" ? `Day ${p.day}`
             : state.order === "family" ? p.family_name
-            : (p.lab === "实验三" ? "实验三 · DP与几何 (01-09)" : "实验四 · 贪心模拟搜索 (10-17)");
+            : (p.lab === "实验三" ? "实验三 (01–09)" : "实验四 (10–17)");
     if (grp !== lastGrp){ html += `<div class="nav-grp">${esc(grp)}</div>`; lastGrp = grp; }
     const st = getSt(p.id);
     const act = state.view === "problem" && state.curId === p.id ? " active" : "";
     html += `<div class="nav-item${act}" data-id="${p.id}">
       <span class="ni-no">${String(p.no).padStart(2,"0")}</span>
-      <div class="ni-body">
-        <div class="ni-t">${esc(p.zh)}</div>
-        <div class="ni-sub"><span class="tag-mini">D${p.day}</span><span class="tag-mini ${p.diff}">${p.diff_zh}</span><span>${esc(p.tags[0])}</span></div>
-      </div>
-      <button class="st-btn" data-st="${p.id}" type="button">${STATUS_META[st].ico}</button>
+      <span class="ni-t">${esc(p.zh)}</span>
+      <button class="ni-dot-btn" data-st="${p.id}" title="${STATUS_LBL[st]}" type="button"><span class="sdot s${st}"></span></button>
     </div>`;
   });
-  nav.innerHTML = html || `<div style="padding:20px;text-align:center;color:var(--ink3);font-size:13px">没有匹配的题目</div>`;
+  nav.innerHTML = html || `<div style="padding:20px;text-align:center;color:var(--ink3);font-size:13px">无匹配题目</div>`;
   nav.querySelectorAll(".nav-item").forEach(el => {
-    el.onclick = e => { if (e.target.closest(".st-btn")) return; openProblem(el.dataset.id); closeDrawer(); };
+    el.onclick = e => { if (e.target.closest(".ni-dot-btn")) return; openProblem(el.dataset.id); closeDrawer(); };
   });
-  nav.querySelectorAll(".st-btn").forEach(b => {
+  nav.querySelectorAll(".ni-dot-btn").forEach(b => {
     b.onclick = e => { e.stopPropagation(); setSt(b.dataset.st, (getSt(b.dataset.st)+1)%4); };
   });
   syncChrome();
@@ -740,10 +715,7 @@ function renderNav(){
 function goView(v){
   stopVizTimer();
   state.view = v;
-  if (v === "problem"){
-    openProblem(state.curId);
-    return;
-  }
+  if (v === "problem"){ openProblem(state.curId); return; }
   renderNav();
   if (v === "home") renderHome();
   else if (v === "flash") initFlashcards();
@@ -763,88 +735,88 @@ function openProblem(id, tab){
   window.scrollTo({top:0, behavior:"instant"});
 }
 
-/* ===== VIEW 1: HOME (Mobile-Clean Cards!) ===== */
+/* ===== VIEW 1: HOME ===== */
 function renderHome(){
   const nextP = getOrderedList().find(p => getSt(p.id) < 2) || getOrderedList()[0];
-  const dayCards = DAYS_INFO.map(d => {
+  let doneCnt = 0; PROBLEMS.forEach(p => { if (getSt(p.id) >= 2) doneCnt++; });
+
+  const daysHtml = DAYS_INFO.map(d => {
     const ps = PROBLEMS.filter(p => p.day === d.day).sort((a,b) => a.day_order - b.day_order);
-    const chips = ps.map(p => {
-      const s = getSt(p.id);
-      return `<button class="p-chip s${s}" data-go="${p.id}" type="button">${STATUS_META[s].ico} ${String(p.no).padStart(2,"0")} ${esc(p.zh)}</button>`;
-    }).join("");
-    return `<div class="day-card"><div class="day-card-h"><b>${esc(d.title)}</b><span style="font-size:11.5px;color:var(--ink3)">${ps.length}题</span></div><p>${esc(d.desc)}</p><div class="chips">${chips}</div></div>`;
+    return `<div class="day-sec">
+      <div class="day-row-h"><b>${esc(d.title)}</b><span>${esc(d.desc)}</span></div>
+      <div class="p-list">${ps.map(p => {
+        const s = getSt(p.id);
+        return `<div class="p-row" data-go="${p.id}">
+          <span class="pr-no">${String(p.no).padStart(2,"0")}</span>
+          <div class="pr-mid"><b>${esc(p.zh)}</b><span>${esc(p.hook)}</span></div>
+          <div class="pr-right"><span>${STATUS_LBL[s]}</span><span class="sdot s${s}"></span></div>
+        </div>`;
+      }).join("")}</div>
+    </div>`;
   }).join("");
 
   const knaps = [
-    {id:"p4", title:"04 简单背包", dir:"← 倒序", ask:"能不能刚好凑出 S？(f[0]=1)", code:"if (f[j - w]) f[j] = 1;"},
-    {id:"p8", title:"08 木块切割", dir:"→ 正序", ask:"有几种拆法？(f[0]=1, 外物品内容量)", code:"f[j] += f[j - k];"},
-    {id:"p1", title:"01 最少硬币", dir:"打包+←倒序", ask:"有数量上限最少几枚？(初值 1e9)", code:"f[j] = min(f[j], f[j - w] + u);"},
-    {id:"p9", title:"09 最优价值", dir:"← 倒序", ask:"先算 Judge 价值再求最大总价值", code:"f[c] = max(f[c], f[c - x] + val);"},
-    {id:"p7", title:"07 采购方案", dir:"i:n→1倒推", ask:"最大价值 + 字典序最小编号清单", code:"dp[i][c] = max(dp[i+1][c], dp[i+1][c-w[i]]+v[i]);"}
+    {id:"p4", title:"04 简单背包", dir:"倒序 · 存在性", ask:"能不能凑出 S（f[0]=1）", code:"if (f[j - w]) f[j] = 1;"},
+    {id:"p8", title:"08 木块切割", dir:"正序 · 方案数", ask:"有几种拆法（f[0]=1，外物品内容量）", code:"f[j] += f[j - k];"},
+    {id:"p1", title:"01 最少硬币", dir:"二进制打包 · 倒序", ask:"有数量上限最少几枚（初值 1e9）", code:"f[j] = min(f[j], f[j - w] + u);"},
+    {id:"p9", title:"09 最优价值", dir:"倒序 · 最大值", ask:"先算 Judge 价值再做 0/1 背包", code:"f[c] = max(f[c], f[c - x] + val);"},
+    {id:"p7", title:"07 采购方案", dir:"i: n→1 倒推", ask:"最大价值 + 字典序最小编号清单", code:"dp[i][c] = max(dp[i+1][c], dp[i+1][c-w[i]]+v[i]);"}
   ];
 
   const main = document.getElementById("main");
   main.innerHTML = `
-  <div class="hero">
-    <h1>算法 7 天通关 · 手机碎片化实战</h1>
-    <p>排队 / 地铁 / 睡前 3 分钟：刷「⚡闪卡」和「🎮单手点选填空」；回电脑用 Dev-C++ 跑「💻盲写」。全部 17 题代码已实测 0 警告 AC！</p>
-    <div class="hero-btns">
-      <button class="hbtn" id="hContinue" type="button">▶ 继续：${String(nextP.no).padStart(2,"0")} ${esc(nextP.zh)}</button>
-      <button class="hbtn ghost" id="hFlash" type="button">⚡ 碎片 2 分钟刷闪卡</button>
+  <div class="home-hero">
+    <h1>算法期末 17 题 · 7 天通关</h1>
+    <p>已过关 <b>${doneCnt} / 17</b> 题 · 全部代码已通过 Dev-C++ (g++ 4.9.2) 实测零警告 AC。手机碎片时间刷图解、单手填空与闪卡，电脑端练盲写。</p>
+    <div class="home-cta">
+      <button class="btn primary" id="hNext" type="button">继续学习：${String(nextP.no).padStart(2,"0")} ${esc(nextP.zh)}</button>
+      <button class="btn" id="hFlash" type="button">2 分钟刷闪卡</button>
     </div>
   </div>
 
-  <div class="card">
-    <div class="card-h"><span class="ico">7天</span>冲刺日程（先易后难 · 点击题名直达）</div>
-    <div class="card-b"><div class="day-grid">${dayCards}</div></div>
-  </div>
+  ${daysHtml}
 
-  <details class="fold" open>
-    <summary><span>🎒 背包五连击对比卡（背 1 套骨架 = 会 5 题！）</span><span style="font-size:12px;color:var(--ink3)">点击展开/收起</span></summary>
-    <div class="fold-body">
-      <div class="k-cards">${knaps.map(k => `
-        <div class="k-card" data-go="${k.id}">
-          <div class="k-top"><b>${k.title}</b><span class="k-dir">${k.dir}</span></div>
+  <details class="fold">
+    <summary>背包五连击总对照（背 1 套骨架 = 会 5 题）</summary>
+    <div class="fold-b">
+      <div class="k-list">${knaps.map(k => `
+        <div class="k-row" data-go="${k.id}">
+          <div class="k-row-top"><b>${k.title}</b><span>${k.dir}</span></div>
           <p>${k.ask}</p>
-          <code class="k-code">${esc(k.code)}</code>
+          <code>${esc(k.code)}</code>
         </div>`).join("")}</div>
-      <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink2)"><b>💡 口诀：</b>每件限 1 次就<b>倒序</b>，无限次就<b>正序</b>；求最小初值设 <b>1e9</b>，求方案/能不能设 <b>f[0]=1</b>；要字典序最小就 <b>n→1 倒推</b>！</p>
     </div>
   </details>
 
   <details class="fold">
-    <summary><span>⚡ 零基础 10 分钟 C++ (Dev-C++) 生存语法卡</span><span style="font-size:12px;color:var(--ink3)">点开速查</span></summary>
-    <div class="fold-body">
-      <div class="syn-grid">
-        <div class="syn-item"><h4>1. 考场万能开局</h4><p>背死这 5 行，所有库函数一次全有。</p><pre>#include &lt;bits/stdc++.h&gt;
+    <summary>零基础 10 分钟 Dev-C++ 生存语法速查</summary>
+    <div class="fold-b">
+      <div class="syn-list">
+        <div class="syn-box"><h4>1. 考场万能开局</h4><p>包含全部常用库，闭眼默写。</p><pre>#include &lt;bits/stdc++.h&gt;
 using namespace std;
-int main() {
-    return 0;
-}</pre></div>
-        <div class="syn-item"><h4>2. 大数组必放 main 外</h4><p>全局数组默认全 0 且不爆栈！</p><pre>int dp[1005][1005]; // 自动全 0
+int main() { return 0; }</pre></div>
+        <div class="syn-box"><h4>2. 大数组放全局区</h4><p>自动初始化全 0，且绝不爆栈。</p><pre>int dp[1005][1005];
 int main() { ... }</pre></div>
-        <div class="syn-item"><h4>3. 三种多组数据循环</h4><p>Dev-C++ 本地测 EOF 按 Ctrl+Z 回车。</p><pre>while (cin &gt;&gt; n &gt;&gt; m) {}       // EOF
-while (cin &gt;&gt; n &amp;&amp; n != 0) {}  // 0停
-int t; cin&gt;&gt;t; while(t--) {}   // t组</pre></div>
-        <div class="syn-item"><h4>4. Dev-C++ C++98 避坑</h4><p>本网页 17 题代码已 100% 避开！</p><pre>❌ 全局 y1[] → ✅ struct Pt
-❌ min({a,b,c}) → ✅ min(a,min(b,c))
-❌ a.pop_back() → ✅ a.erase(...)</pre></div>
-        <div class="syn-item"><h4>5. 结构体 + sort</h4><p>写 1 行 cmp，谁排前面谁返回 true。</p><pre>struct Task { int d, w; };
+        <div class="syn-box"><h4>3. 多组数据读入</h4><p>Dev-C++ 本地测 EOF 按 Ctrl+Z 回车。</p><pre>while (cin &gt;&gt; n &gt;&gt; m) {}
+while (cin &gt;&gt; n &amp;&amp; n != 0) {}</pre></div>
+        <div class="syn-box"><h4>4. Dev-C++ C++98 避坑</h4><p>本网页 17 题代码已全部避开。</p><pre>不用全局 y1[]、不用 min({...})
+不用 a.pop_back()、不用 [&amp;] lambda</pre></div>
+        <div class="syn-box"><h4>5. 结构体 + sort</h4><p>写 1 行 cmp，谁排前面返回 true。</p><pre>struct Task { int d, w; };
 bool cmp(Task x, Task y){ return x.w &gt; y.w; }
 sort(a, a + n, cmp);</pre></div>
-        <div class="syn-item"><h4>6. set / find / reverse</h4><p>P11、P16 的三大神级省代码工具。</p><pre>set&lt;string&gt; st; // 去重+排序
-if (b.find(a) == 0) // a是b前缀
+        <div class="syn-box"><h4>6. set / find / reverse</h4><p>去重排序、前缀判定、字符串翻转。</p><pre>set&lt;string&gt; st;
+if (b.find(a) == 0) ...
 reverse(s.begin(), s.end());</pre></div>
       </div>
     </div>
   </details>`;
 
-  document.getElementById("hContinue").onclick = () => openProblem(nextP.id);
+  document.getElementById("hNext").onclick = () => openProblem(nextP.id);
   document.getElementById("hFlash").onclick = () => goView("flash");
   main.querySelectorAll("[data-go]").forEach(el => el.onclick = () => openProblem(el.dataset.go));
 }
 
-/* ===== VIEW 2: PROBLEM (4 Focused Sub-Tabs!) ===== */
+/* ===== VIEW 2: PROBLEM PAGE ===== */
 function renderProblem(p){
   const list = getOrderedList();
   const idx = list.findIndex(x => x.id === p.id);
@@ -854,41 +826,31 @@ function renderProblem(p){
 
   const main = document.getElementById("main");
   main.innerHTML = `
-  <div class="p-head">
-    <div class="p-head-row">
-      <div class="p-num">${String(p.no).padStart(2,"0")}</div>
-      <div class="p-htitle">
-        <h1>${esc(p.zh)}</h1>
-        <div class="p-submeta">
-          <span class="tag-mini">Day ${p.day}</span>
-          <span class="tag-mini ${p.diff}">${p.diff_zh}</span>
-          <span>${esc(p.family_name)}</span>
-          <span>· ${esc(p.oj)}</span>
-        </div>
-      </div>
+  <div class="p-header">
+    <div class="p-h-left">
+      <h1>${String(p.no).padStart(2,"0")} · ${esc(p.zh)}</h1>
+      <div class="p-h-sub">Day ${p.day} · ${esc(p.family_name)} · ${p.diff_zh} · ${esc(p.oj)}</div>
     </div>
-    <div class="st-strip">${STATUS_META.map(m =>
-      `<button class="st-opt${curSt===m.v?' on':''}" data-v="${m.v}" type="button">${m.ico} ${m.lbl}</button>`
-    ).join("")}</div>
+    <button class="st-cycle" id="stCycleBtn" title="点击切换掌握状态" type="button">
+      <span class="sdot s${curSt}"></span>${STATUS_LBL[curSt]}
+    </button>
   </div>
 
   <div class="seg-tabs">
-    <div class="seg-inner">
-      <button class="seg-btn${state.pTab==='learn'?' active':''}" data-pt="learn" type="button">💡 秒懂</button>
-      <button class="seg-btn${state.pTab==='code'?' active':''}" data-pt="code" type="button">🧱 记代码</button>
-      <button class="seg-btn${state.pTab==='game'?' active':''}" data-pt="game" type="button">🎮 碎片刷</button>
-      <button class="seg-btn${state.pTab==='blind'?' active':''}" data-pt="blind" type="button">💻 盲写</button>
-    </div>
+    <button class="seg-btn${state.pTab==='learn'?' active':''}" data-pt="learn" type="button">理解</button>
+    <button class="seg-btn${state.pTab==='code'?' active':''}" data-pt="code" type="button">代码</button>
+    <button class="seg-btn${state.pTab==='game'?' active':''}" data-pt="game" type="button">刷题</button>
+    <button class="seg-btn${state.pTab==='blind'?' active':''}" data-pt="blind" type="button">盲写</button>
   </div>
 
   <div id="pTabBody"></div>
 
   <div class="p-foot-nav">
-    <button class="btn" id="pPrevBtn" ${prevP?'':'disabled'} type="button">${prevP ? '← '+String(prevP.no).padStart(2,'0')+' '+esc(prevP.zh) : '已是第一题'}</button>
-    <button class="btn primary" id="pNextBtn" ${nextP?'':'disabled'} type="button">${nextP ? String(nextP.no).padStart(2,'0')+' '+esc(nextP.zh)+' →' : '已是最后一题'}</button>
+    <button class="btn" id="pPrevBtn" ${prevP?'':'disabled'} type="button">${prevP ? '上一题：'+esc(prevP.zh) : '已是第一题'}</button>
+    <button class="btn" id="pNextBtn" ${nextP?'':'disabled'} type="button">${nextP ? '下一题：'+esc(nextP.zh) : '已是最后一题'}</button>
   </div>`;
 
-  main.querySelectorAll(".st-opt").forEach(b => b.onclick = () => setSt(p.id, Number(b.dataset.v)));
+  document.getElementById("stCycleBtn").onclick = () => setSt(p.id, (getSt(p.id) + 1) % 4);
   main.querySelectorAll(".seg-btn").forEach(b => b.onclick = () => {
     stopVizTimer();
     state.pTab = b.dataset.pt;
@@ -909,49 +871,51 @@ function renderPTab(p){
   else renderTabBlind(p, box);
 }
 
-/* --- Sub-Tab 1: 秒懂 (Hook + Pitfall + Memo + Visualizer + Collapsible Orig/Steps) --- */
+/* Tab 1: 理解 (Clean 2-Card Layout!) */
 function renderTabLearn(p, box){
   box.innerHTML = `
-  <div class="hook-box">💡 <b>一句话本质：</b>${esc(p.hook)}</div>
-  <div class="pitfall-box">⚠️ <b>机试红牌坑：</b>${esc(p.exam_pitfall)}</div>
-
   <div class="card">
-    <div class="card-h"><span class="ico">记</span>三句话考场口诀</div>
-    <div class="card-b"><ol class="memo-ul">${p.memo.map(m => `<li>${esc(m)}</li>`).join("")}</ol></div>
+    <div class="card-b">
+      <div class="sum-sec-lbl">核心本质</div>
+      <p class="sum-lead">${esc(p.hook)}</p>
+      <div class="sum-sec-lbl">三句口诀</div>
+      <ol class="memo-list">${p.memo.map(m => `<li>${esc(m)}</li>`).join("")}</ol>
+      <div class="pit-inline"><b>考场防坑：</b>${esc(p.exam_pitfall)}</div>
+    </div>
   </div>
 
-  <div class="viz-box">
-    <div class="viz-top"><b>🎬 交互图解演练（点下方按钮一步步看）</b><span class="v-count" id="vCount"></span></div>
-    <div class="viz-body">
+  <div class="card">
+    <div class="card-h"><span>分步图解演练</span><span class="muted" id="vCount"></span></div>
+    <div class="card-b">
       <div class="viz-title" id="vTitle"></div>
       <div class="viz-desc" id="vDesc"></div>
       <div class="viz-formula" id="vFormula"></div>
       <div class="viz-stage" id="vStage"></div>
     </div>
     <div class="viz-bar">
-      <button class="vbtn" id="vPrev" type="button">◀ 上一步</button>
-      <button class="vbtn" id="vNext" type="button">下一步 ▶</button>
-      <button class="vbtn play" id="vPlay" type="button">▶ 自动</button>
-      <button class="vbtn" id="vReset" type="button">↺</button>
+      <button class="vbtn" id="vPrev" type="button">上一步</button>
+      <button class="vbtn" id="vNext" type="button">下一步</button>
+      <button class="vbtn play" id="vPlay" type="button">自动</button>
+      <button class="vbtn" id="vReset" type="button">重置</button>
     </div>
   </div>
 
   <details class="fold">
-    <summary><span>📘 详细三步大白话拆解</span><span style="font-size:12px;color:var(--ink3)">点开细读</span></summary>
-    <div class="fold-body">${p.steps.map((s,i) => `
+    <summary>三步大白话拆解</summary>
+    <div class="fold-b">${p.steps.map((s,i) => `
       <div class="step-item">
-        <b class="st-t">${i+1}. ${s[0]}</b>
-        <p style="font-weight:600;color:var(--ink)">${s[1]}</p>
+        <b>${i+1}. ${s[0]}</b>
+        <p style="color:var(--ink);font-weight:500">${s[1]}</p>
         ${s[2] ? `<p>${s[2]}</p>` : ""}
       </div>`).join("")}</div>
   </details>
 
   <details class="fold">
-    <summary><span>📄 查看原题与样例 (${esc(p.oj)})</span><span style="font-size:12px;color:var(--ink3)">点开对照</span></summary>
-    <div class="fold-body">
+    <summary>原题描述与样例（${esc(p.oj)}）</summary>
+    <div class="fold-b">
       ${p.orig_html}
-      <p style="font-size:13px;margin:8px 0 4px"><b>输入：</b>${esc(p.io_in)}</p>
-      <p style="font-size:13px;margin:0 0 8px"><b>输出：</b>${esc(p.io_out)}</p>
+      <p style="font-size:13px;color:var(--ink2);margin:10px 0 4px"><b>输入：</b>${esc(p.io_in)}</p>
+      <p style="font-size:13px;color:var(--ink2);margin:0 0 10px"><b>输出：</b>${esc(p.io_out)}</p>
       <div class="sample-2">
         <div class="sbox"><div class="sh">样例输入</div><pre>${esc(p.sample_in)}</pre></div>
         <div class="sbox"><div class="sh">样例输出</div><pre>${esc(p.sample_out)}</pre></div>
@@ -959,22 +923,21 @@ function renderTabLearn(p, box){
     </div>
   </details>
 
-  <div style="text-align:center;margin-top:8px">
-    <button class="btn primary" style="width:100%;min-height:46px" id="goCodeStep" type="button">看懂了！去「🧱 记代码」→</button>
-  </div>`;
+  <button class="btn primary" style="width:100%;min-height:44px" id="goCodeBtn" type="button">看懂了，去记代码</button>`;
 
   initViz(p);
-  document.getElementById("goCodeStep").onclick = () => {
+  document.getElementById("goCodeBtn").onclick = () => {
     if (getSt(p.id) === 0) setSt(p.id, 1);
     state.pTab = "code";
     renderProblem(p);
   };
 }
 
-/* --- Sub-Tab 2: 记代码 (Mobile-Clean Tap-to-Explain Block Cards!) --- */
+/* Tab 2: 代码 (ONE Unified Clean Sheet with Quiet Section Dividers!) */
 function renderTabCode(p, box){
   let lnNo = 1;
-  const blocksHtml = p.blocks.map(b => {
+  const sectionsHtml = p.blocks.map((b, bi) => {
+    const cleanName = b.name.replace(/^[①②③④⑤]\s*/, "");
     const linesHtml = b.code.split("\n").map(raw => {
       const no = lnNo++;
       const {code, comment} = splitLineComment(raw);
@@ -983,70 +946,62 @@ function renderTabCode(p, box){
       }
       const hasCom = comment.length > 0;
       return `<div class="cline-wrap" ${hasCom ? 'data-tap="1"' : ''}>
-        <div class="cline"><span class="cn">${no}</span><span class="ct">${hlCpp(code)||" "}</span>${hasCom ? '<span class="c-ico">💬</span>' : ''}</div>
-        ${hasCom ? `<div class="c-exp">💬 ${esc(comment)}</div>` : ""}
+        <div class="cline"><span class="cn">${no}</span><span class="ct">${hlCpp(code)||" "}</span>${hasCom ? '<span class="c-dot"></span>' : ''}</div>
+        ${hasCom ? `<div class="c-exp">${esc(comment)}</div>` : ""}
       </div>`;
     }).join("");
-    return `<div class="blk-card ${b.color}">
-      <div class="blk-ch"><b>${esc(b.name)}</b><span>🎯 口诀：${esc(b.tip)}</span></div>
-      <div class="blk-lines">${linesHtml}</div>
-    </div>`;
+    return `<div class="blk-sep"><b>0${bi+1} ${esc(cleanName)}</b><span>${esc(b.tip)}</span></div><div class="blk-lines">${linesHtml}</div>`;
   }).join("");
 
   box.innerHTML = `
-  <div class="code-toolbar">
-    <button class="btn" id="comModeBtn" type="button">${state.inlineCom ? "📱 切手机清爽版（点行看注释）" : "📄 展开全部行尾注释"}</button>
-    <button class="btn primary" id="copyBtn" type="button">📋 复制完整代码</button>
+  <div class="code-sheet">
+    <div class="code-sheet-top">
+      <span class="code-sheet-hint">${state.inlineCom ? "已展开行尾注释" : "点击带蓝点的代码行可展开解释"}</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn sm" id="comBtn" type="button">${state.inlineCom ? "精简模式" : "显示注释"}</button>
+        <button class="btn sm primary" id="copyBtn" type="button">复制代码</button>
+      </div>
+    </div>
+    ${sectionsHtml}
   </div>
-  ${!state.inlineCom ? `<p style="margin:0 0 10px;font-size:12.5px;color:var(--ink3)">👆 手机专属优化：已隐藏长尾注释防溢出，<b>点击任意带 💬 的代码行即可展开中文解释</b>！</p>` : ""}
-  ${blocksHtml}
 
   <details class="fold">
-    <summary><span>⚠️ 易错点清单（${p.warns.length} 条）</span><span style="font-size:12px;color:var(--ink3)">考前必看</span></summary>
-    <div class="fold-body"><ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--err)">${p.warns.map(w => `<li style="margin-bottom:6px">${esc(w)}</li>`).join("")}</ul></div>
+    <summary>易错点清单（${p.warns.length} 条）</summary>
+    <div class="fold-b"><ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2)">${p.warns.map(w => `<li style="margin-bottom:6px">${esc(w)}</li>`).join("")}</ul></div>
   </details>
 
   <details class="fold">
-    <summary><span>✅ 实测验证通过的自测用例（${p.tests.length} 组）</span><span style="font-size:12px;color:var(--ink3)">Dev-C++ 实跑</span></summary>
-    <div class="fold-body"><div class="tc-list">${p.tests.map(t => `
-      <div class="tc-item">
-        <div><b>${esc(t.note)}</b></div>
-        <pre>输入：\n${esc(t.in)}</pre>
-        <div style="color:var(--ok);font-family:var(--mono);font-weight:700">期望输出：${esc(t.exp).replace(/\n/g," / ")}</div>
-      </div>`).join("")}</div></div>
+    <summary>实测验证的自测用例（${p.tests.length} 组）</summary>
+    <div class="fold-b">${p.tests.map(t => `
+      <div style="padding:9px 0;border-bottom:1px solid var(--line);font-size:13px">
+        <div style="color:var(--ink2);margin-bottom:4px">${esc(t.note)}</div>
+        <pre style="margin:0 0 4px;padding:7px 9px;border-radius:7px;background:var(--subtle);font:12px/1.5 var(--mono);white-space:pre-wrap">${esc(t.in)}</pre>
+        <div style="font-family:var(--mono);font-size:12.5px;color:var(--ok);font-weight:600">期望输出：${esc(t.exp).replace(/\n/g," / ")}</div>
+      </div>`).join("")}</div>
   </details>
 
-  <button class="btn ok" style="width:100%;min-height:46px" id="goGameStep" type="button">看熟积木了！去「🎮 碎片单手刷」→</button>`;
+  <button class="btn primary" style="width:100%;min-height:44px" id="goGameBtn" type="button">记熟了，开始单手刷题</button>`;
 
   box.querySelectorAll('.cline-wrap[data-tap="1"]').forEach(w => {
     w.querySelector(".cline").onclick = () => w.classList.toggle("open");
   });
-  document.getElementById("comModeBtn").onclick = () => { state.inlineCom = !state.inlineCom; renderTabCode(p, box); };
+  document.getElementById("comBtn").onclick = () => { state.inlineCom = !state.inlineCom; renderTabCode(p, box); };
   document.getElementById("copyBtn").onclick = function(){ copyText(fullCode(p), this); };
-  document.getElementById("goGameStep").onclick = () => { state.pTab = "game"; renderProblem(p); };
+  document.getElementById("goGameBtn").onclick = () => { state.pTab = "game"; renderProblem(p); };
 }
 
-/* --- Sub-Tab 3: 碎片刷 (Tap-to-Fill with Distractors + Parsons Ordering + Optional Typing!) --- */
-function shuffle(arr){
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
+/* Tab 3: 刷题 (Clean Tap-to-Fill + Parsons!) */
 function renderTabGame(p, box){
   box.innerHTML = `
-  <div class="game-switch">
-    <button class="gsw-btn${state.gameMode==='tap'?' active':''}" data-gm="tap" type="button">👆 点选填空（防坑干扰）</button>
-    <button class="gsw-btn${state.gameMode==='parsons'?' active':''}" data-gm="parsons" type="button">🧩 积木排顺序（20秒）</button>
+  <div class="mode-pill">
+    <button class="mp-btn${state.gameMode==='tap'?' active':''}" data-gm="tap" type="button">点选填空</button>
+    <button class="mp-btn${state.gameMode==='parsons'?' active':''}" data-gm="parsons" type="button">积木排顺序</button>
   </div>
   <div id="gameArea"></div>`;
 
-  box.querySelectorAll(".gsw-btn").forEach(b => b.onclick = () => {
+  box.querySelectorAll(".mp-btn").forEach(b => b.onclick = () => {
     state.gameMode = b.dataset.gm;
-    box.querySelectorAll(".gsw-btn").forEach(x => x.classList.toggle("active", x.dataset.gm === state.gameMode));
+    box.querySelectorAll(".mp-btn").forEach(x => x.classList.toggle("active", x.dataset.gm === state.gameMode));
     renderGameInner(p);
   });
   renderGameInner(p);
@@ -1054,99 +1009,84 @@ function renderTabGame(p, box){
 
 function renderGameInner(p){
   const area = document.getElementById("gameArea");
-  if (state.gameMode === "parsons"){
-    renderParsonsGame(p, area);
-    return;
-  }
+  if (state.gameMode === "parsons"){ renderParsonsGame(p, area); return; }
 
-  // Strip comments from display code so phone screen stays super clean!
   const cleanFull = p.blocks.map(b => b.code.split("\n").map(l => splitLineComment(l).code).join("\n")).join("\n");
-  // Build chips: correct targets + realistic distractors!
   const distractors = DISTRACTORS[p.id] || [];
   const chips = shuffle(
     p.cloze.map((cl, i) => ({id:"ok_"+i, code:cl.target, isTrap:false, why:""}))
     .concat(distractors.map((d, i) => ({id:"tr_"+i, code:d.code, isTrap:true, why:d.why})))
   );
-  const chosen = Array(p.cloze.length).fill(null); // chip id per slot
+  const chosen = Array(p.cloze.length).fill(null);
   let focusSlot = 0;
 
-  function drawTap(feedbackHtml, fbType){
+  function drawTap(fbHtml, fbCls){
     let tpl = cleanFull;
     p.cloze.forEach((cl, i) => { tpl = tpl.replace(cl.target, `@@S_${i}@@`); });
     const codeHtml = esc(tpl).replace(/@@S_(\d+)@@/g, (_, idxStr) => {
       const i = Number(idxStr);
-      const cid = chosen[i];
-      const chip = chips.find(c => c.id === cid);
+      const chip = chips.find(c => c.id === chosen[i]);
       const cls = ["slot-pill"];
-      if (i === focusSlot && !fbType) cls.push("focus");
+      if (i === focusSlot && !fbCls) cls.push("focus");
       if (chip) cls.push("filled");
-      if (fbType){
-        const isRight = chip && normCode(chip.code) === normCode(p.cloze[i].target);
-        cls.push(isRight ? "right" : "wrong");
+      if (fbCls){
+        const right = chip && normCode(chip.code) === normCode(p.cloze[i].target);
+        cls.push(right ? "right" : "wrong");
       }
-      const txt = chip ? esc(chip.code) : `点选空 #${i+1}`;
-      return `<span class="${cls.join(" ")}" data-slot="${i}">${txt}</span>`;
+      return `<span class="${cls.join(" ")}" data-slot="${i}">${chip ? esc(chip.code) : "空 "+(i+1)}</span>`;
     });
-
     const usedIds = new Set(chosen.filter(Boolean));
-    const chipsHtml = chips.map(c =>
-      `<button class="code-chip${usedIds.has(c.id)?' used':''}" data-chip="${c.id}" type="button">${esc(c.code)}</button>`
-    ).join("");
-
     area.innerHTML = `
-      <p style="margin:0 0 8px;font-size:12.8px;color:var(--ink2)"><b>零打字单手刷：</b>先点代码里的蓝框，再点下方对应芯片（内含 <b>${distractors.length} 个考场高频错坑干扰项</b>！点已填蓝框可撤回）。</p>
       <div class="tap-code">${codeHtml}</div>
-      ${feedbackHtml ? `<div class="trap-feedback ${fbType}">${feedbackHtml}</div>` : ""}
+      ${fbHtml ? `<div class="fb-box ${fbCls}">${fbHtml}</div>` : ""}
       <div class="chip-bank">
-        <div class="chip-bank-h"><span>👇 点击芯片填入「空 #${focusSlot+1}」</span><span style="color:var(--brand)">💡 ${esc(p.cloze[focusSlot] ? p.cloze[focusSlot].hint : "")}</span></div>
-        <div class="chip-list">${chipsHtml}</div>
+        <div class="chip-bank-h">
+          <span>正在填 <b>空 ${focusSlot+1}</b>（含 ${distractors.length} 个易错干扰项）</span>
+          <span style="color:var(--ink3)">${esc(p.cloze[focusSlot] ? p.cloze[focusSlot].hint : "")}</span>
+        </div>
+        <div class="chip-list">${chips.map(c =>
+          `<button class="code-chip${usedIds.has(c.id)?' used':''}" data-chip="${c.id}" type="button">${esc(c.code)}</button>`
+        ).join("")}</div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn ok" style="flex:1;min-height:44px" id="tapCheck" type="button">✅ 核对答案</button>
-        <button class="btn" id="tapReset" type="button">↺ 重置</button>
-        <button class="btn" id="tapShow" type="button">👀 看正解</button>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn ok" style="flex:1;min-height:44px" id="tapCheck" type="button">核对答案</button>
+        <button class="btn" id="tapReset" type="button">重置</button>
+        <button class="btn ghost" id="tapShow" type="button">看正解</button>
       </div>`;
 
-    area.querySelectorAll(".slot-pill").forEach(sp => {
-      sp.onclick = () => {
-        const i = Number(sp.dataset.slot);
-        if (chosen[i]){ chosen[i] = null; focusSlot = i; drawTap("", ""); }
-        else { focusSlot = i; drawTap("", ""); }
-      };
+    area.querySelectorAll(".slot-pill").forEach(sp => sp.onclick = () => {
+      const i = Number(sp.dataset.slot);
+      if (chosen[i]) chosen[i] = null;
+      focusSlot = i;
+      drawTap("", "");
     });
-    area.querySelectorAll(".code-chip").forEach(cb => {
-      cb.onclick = () => {
-        if (focusSlot < 0 || focusSlot >= p.cloze.length) focusSlot = chosen.findIndex(x => !x);
-        if (focusSlot < 0) return;
-        chosen[focusSlot] = cb.dataset.chip;
-        const nextEmpty = chosen.findIndex(x => !x);
-        focusSlot = nextEmpty >= 0 ? nextEmpty : focusSlot;
-        drawTap("", "");
-      };
+    area.querySelectorAll(".code-chip").forEach(cb => cb.onclick = () => {
+      if (focusSlot < 0 || focusSlot >= p.cloze.length) focusSlot = chosen.findIndex(x => !x);
+      if (focusSlot < 0) return;
+      chosen[focusSlot] = cb.dataset.chip;
+      const nx = chosen.findIndex(x => !x);
+      focusSlot = nx >= 0 ? nx : focusSlot;
+      drawTap("", "");
     });
     document.getElementById("tapReset").onclick = () => { chosen.fill(null); focusSlot = 0; drawTap("", ""); };
     document.getElementById("tapShow").onclick = () => {
-      p.cloze.forEach((cl, i) => {
-        const rightChip = chips.find(c => c.id === "ok_"+i);
-        chosen[i] = rightChip.id;
-      });
-      drawTap("已填入全部标准答案，扫一眼记住后再点「↺ 重置」自己点一遍！", "ok");
+      p.cloze.forEach((_, i) => { chosen[i] = "ok_" + i; });
+      drawTap("已填入标准答案，看懂后点「重置」自己再点一遍。", "ok");
     };
     document.getElementById("tapCheck").onclick = () => {
-      let ok = 0;
-      const trapNotes = [];
+      let ok = 0; const notes = [];
       p.cloze.forEach((cl, i) => {
         const chip = chips.find(c => c.id === chosen[i]);
         if (chip && normCode(chip.code) === normCode(cl.target)) ok++;
-        else if (chip && chip.isTrap) trapNotes.push(`• 空 #${i+1} 踩坑了！${chip.why}`);
-        else if (!chip) trapNotes.push(`• 空 #${i+1} 还没填（提示：${cl.hint}）`);
-        else trapNotes.push(`• 空 #${i+1} 位置放串了（提示：${cl.hint}）`);
+        else if (chip && chip.isTrap) notes.push(`空 ${i+1} 踩坑：${chip.why}`);
+        else if (!chip) notes.push(`空 ${i+1} 未填（${cl.hint}）`);
+        else notes.push(`空 ${i+1} 放串位置（${cl.hint}）`);
       });
       if (ok === p.cloze.length){
         if (getSt(p.id) < 2) setSt(p.id, 2);
-        drawTap(`🎉 <b>${ok}/${p.cloze.length} 全部秒杀！</b>已避开全部考场干扰项，自动为你点亮「🟨 碎片过」！`, "ok");
+        drawTap(`全部正确（${ok}/${p.cloze.length}），已避开全部干扰项并标记为「刷过」。`, "ok");
       } else {
-        drawTap(`<b>答对 ${ok}/${p.cloze.length}：</b><br>${trapNotes.map(esc).join("<br>")}`, "bad");
+        drawTap(`答对 ${ok}/${p.cloze.length}：<br>${notes.map(esc).join("<br>")}`, "bad");
       }
     };
   }
@@ -1154,91 +1094,75 @@ function renderGameInner(p){
 }
 
 function renderParsonsGame(p, area){
-  // Shuffle blocks until not already in exact sorted order (if > 1 blocks)
   let order = p.blocks.map((_, i) => i);
   if (order.length > 1){
     let tries = 0;
     do { order = shuffle(order); tries++; } while (order.every((v, i) => v === i) && tries < 10);
   }
   let checked = false;
-
-  function drawParsons(msgHtml, msgCls){
+  function draw(msg, cls){
     area.innerHTML = `
-      <p style="margin:0 0 10px;font-size:12.8px;color:var(--ink2)"><b>训练整体代码框架：</b>用右侧 <b>↑ / ↓</b> 把打乱的积木排回正确的执行顺序，专治“知道细节但写时忘了先后顺序”！</p>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--ink2)">用右侧上下箭头把代码块排回正确顺序，检查你对整体流程的记忆。</p>
       <div class="parson-list">${order.map((bi, pos) => {
         const b = p.blocks[bi];
         const preview = b.code.split("\n").map(l => splitLineComment(l).code).filter(l => l.trim()).slice(0, 4).join("\n");
         const stCls = checked ? (bi === pos ? " right" : " wrong") : "";
         return `<div class="p-blk${stCls}">
-          <div class="p-blk-body">
-            <b>第 ${pos+1} 步位置 · ${esc(b.name.replace(/^[①②③④⑤]\s*/,""))}</b>
-            <pre>${esc(preview)}</pre>
-          </div>
+          <div class="p-blk-body"><b>${esc(b.name.replace(/^[①②③④⑤]\s*/,""))}</b><pre>${esc(preview)}</pre></div>
           <div class="p-arrows">
             <button class="arr-btn" data-mv="${pos}:-1" ${pos===0?'disabled':''} type="button">↑</button>
             <button class="arr-btn" data-mv="${pos}:1" ${pos===order.length-1?'disabled':''} type="button">↓</button>
           </div>
         </div>`;
       }).join("")}</div>
-      ${msgHtml ? `<div class="trap-feedback ${msgCls}">${msgHtml}</div>` : ""}
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="btn ok" style="flex:1;min-height:44px" id="psCheck" type="button">✅ 检查顺序</button>
-        <button class="btn" id="psReset" type="button">🔀 重新打乱</button>
+      ${msg ? `<div class="fb-box ${cls}">${msg}</div>` : ""}
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn ok" style="flex:1;min-height:44px" id="psCheck" type="button">检查顺序</button>
+        <button class="btn" id="psReset" type="button">重排</button>
       </div>`;
-
-    area.querySelectorAll(".arr-btn").forEach(btn => {
-      btn.onclick = () => {
-        const [pos, delta] = btn.dataset.mv.split(":").map(Number);
-        const np = pos + delta;
-        [order[pos], order[np]] = [order[np], order[pos]];
-        checked = false;
-        drawParsons("", "");
-      };
+    area.querySelectorAll(".arr-btn").forEach(btn => btn.onclick = () => {
+      const [pos, d] = btn.dataset.mv.split(":").map(Number);
+      [order[pos], order[pos+d]] = [order[pos+d], order[pos]];
+      checked = false; draw("", "");
     });
     document.getElementById("psReset").onclick = () => renderParsonsGame(p, area);
     document.getElementById("psCheck").onclick = () => {
       checked = true;
-      const rightCnt = order.filter((bi, pos) => bi === pos).length;
-      if (rightCnt === order.length){
-        drawParsons("🎉 <b>顺序 100% 正确！</b>这道题的整体代码结构你已经彻底掌握！", "ok");
-      } else {
-        drawParsons(`有 <b>${order.length - rightCnt}</b> 块积木顺序不对（标红处），再调一下试试！`, "bad");
-      }
+      const right = order.filter((bi, pos) => bi === pos).length;
+      if (right === order.length) draw("顺序完全正确，整体骨架已掌握。", "ok");
+      else draw(`有 ${order.length - right} 块顺序不对（标红处），再微调一下。`, "bad");
     };
   }
-  drawParsons("", "");
+  draw("", "");
 }
 
-/* --- Sub-Tab 4: 电脑端盲写 & 实测 --- */
+/* Tab 4: 盲写 */
 function renderTabBlind(p, box){
   const storeKey = "algo17_code_v2_" + p.id;
   const code = fullCode(p);
   const skeleton = `#include <bits/stdc++.h>\nusing namespace std;\n\n` +
-    p.blocks.map(b => `// ${b.name}：${b.tip}\n\n`).join("") + `// 记得 return 0;\n`;
+    p.blocks.map(b => `// ${b.name}：${b.tip}\n\n`).join("") + `// return 0;\n`;
   const allCases = [{in:p.sample_in, exp:p.sample_out, note:"题面样例"}].concat(p.tests);
   let curExp = p.sample_out;
 
   box.innerHTML = `
-  <div style="padding:9px 12px;border-radius:10px;background:var(--brand-s);color:var(--brand);font-size:12.5px;margin-bottom:10px">
-    💻 <b>电脑 Dev-C++ 实操区：</b>手机上建议先玩「🎮 碎片刷」和「⚡ 闪卡」；回到电脑打开同一链接，在这里盲写并点「⬇ 下载 .cpp」用 Dev-C++ 按 F11 实跑！
-  </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
-    <button class="btn" id="bSkel" type="button">🦴 填中文骨架</button>
-    <button class="btn" id="bPeek" type="button">${state.peekOn ? "🙈 收起答案" : "👀 偷看答案(不覆盖)"}</button>
-    <button class="btn ok" id="bRun" type="button">▶ 在线运行判 AC</button>
-    <button class="btn" id="bDl" type="button">⬇ 下载 .cpp</button>
-    <button class="btn err" id="bClr" type="button">清空</button>
+    <button class="btn sm" id="bSkel" type="button">填中文骨架</button>
+    <button class="btn sm" id="bPeek" type="button">${state.peekOn ? "收起对照" : "对照答案"}</button>
+    <button class="btn sm ok" id="bRun" type="button">在线运行判 AC</button>
+    <button class="btn sm" id="bDl" type="button">下载 .cpp</button>
+    <button class="btn sm ghost" id="bClr" style="margin-left:auto" type="button">清空</button>
   </div>
   <div class="ed-split${state.peekOn?' peek-on':''}" id="edSplit">
-    <textarea class="code-ta" id="codeTa" spellcheck="false" placeholder="在这里写 C++ 代码（自动保存在本地）…"></textarea>
+    <textarea class="code-ta" id="codeTa" spellcheck="false" placeholder="在电脑端配合 Dev-C++ 盲写练习，自动保存本机…"></textarea>
     <div class="peek-panel"><pre>${esc(code)}</pre></div>
   </div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px">
-    ${allCases.map((tc, i) => `<button class="btn" style="min-height:32px;padding:4px 10px;font-size:12px" data-ci="${i}" type="button">📋 ${i===0?'题面样例':'自测#'+i}</button>`).join("")}
+    ${allCases.map((_, i) => `<button class="btn sm" data-ci="${i}" type="button">${i===0?'样例输入':'自测 #'+i}</button>`).join("")}
   </div>
-  <div style="display:grid;grid-template-columns:1fr;gap:8px">
+  <div style="display:grid;gap:8px">
     <textarea class="stdin-ta" id="stdinTa">${esc(p.sample_in)}</textarea>
-    <pre class="out-pre" id="outPre">点「▶ 在线运行判 AC」或下载 .cpp 用 Dev-C++ F11 编译运行。</pre>
+    <pre class="out-pre" id="outPre">在线运行或下载 .cpp 后在 Dev-C++ 按 F11 实跑。</pre>
   </div>`;
 
   const ta = document.getElementById("codeTa");
@@ -1256,13 +1180,13 @@ function renderTabBlind(p, box){
     }
   };
   document.getElementById("bSkel").onclick = () => {
-    if (ta.value.trim() && !confirm("用中文注释骨架替换当前编辑器内容？")) return;
+    if (ta.value.trim() && !confirm("用中文骨架替换当前编辑器内容？")) return;
     ta.value = skeleton; localStorage.setItem(storeKey, ta.value);
   };
   document.getElementById("bPeek").onclick = function(){
     state.peekOn = !state.peekOn;
     document.getElementById("edSplit").classList.toggle("peek-on", state.peekOn);
-    this.textContent = state.peekOn ? "🙈 收起答案" : "👀 偷看答案(不覆盖)";
+    this.textContent = state.peekOn ? "收起对照" : "对照答案";
   };
   document.getElementById("bClr").onclick = () => {
     if (ta.value.trim() && !confirm("确认清空代码？")) return;
@@ -1271,19 +1195,16 @@ function renderTabBlind(p, box){
   document.getElementById("bDl").onclick = () => {
     const blob = new Blob([ta.value || code], {type:"text/plain;charset=utf-8"});
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `p${String(p.no).padStart(2,"0")}_${p.id}.cpp`;
+    a.href = URL.createObjectURL(blob); a.download = `p${String(p.no).padStart(2,"0")}_${p.id}.cpp`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   };
   box.querySelectorAll("[data-ci]").forEach(b => b.onclick = () => {
-    const tc = allCases[Number(b.dataset.ci)];
-    stdinTa.value = tc.in; curExp = tc.exp;
+    const tc = allCases[Number(b.dataset.ci)]; stdinTa.value = tc.in; curExp = tc.exp;
   });
   document.getElementById("bRun").onclick = () => {
-    if (!ta.value.trim()){ outPre.className="out-pre wa"; outPre.textContent="先写点代码再运行！"; return; }
-    outPre.className = "out-pre"; outPre.textContent = "正在提交 Wandbox GCC 编译运行…";
-    const ctrl = new AbortController();
-    const tm = setTimeout(() => ctrl.abort(), 35000);
+    if (!ta.value.trim()){ outPre.className="out-pre wa"; outPre.textContent="请先写代码。"; return; }
+    outPre.className="out-pre"; outPre.textContent="正在编译运行…";
+    const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 35000);
     fetch("https://wandbox.org/api/compile.json", {
       method:"POST", mode:"cors", headers:{"Content-Type":"application/json"},
       body:JSON.stringify({code:ta.value, compiler:"gcc-head", options:"warning,c++11", stdin:(stdinTa.value||"")+"\n"}),
@@ -1291,189 +1212,152 @@ function renderTabBlind(p, box){
     }).then(r => { if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
     .then(d => {
       clearTimeout(tm);
-      if (d.compiler_error){ outPre.className="out-pre wa"; outPre.textContent="【编译报错】\n"+d.compiler_error.trim(); return; }
+      if (d.compiler_error){ outPre.className="out-pre wa"; outPre.textContent="编译报错：\n"+d.compiler_error.trim(); return; }
       const got = (d.program_output||"").replace(/\r\n/g,"\n").trim();
       const exp = (curExp||"").replace(/\r\n/g,"\n").trim();
       if (!d.program_error && got === exp){
-        outPre.className="out-pre ac";
-        outPre.textContent="🎉 AC！输出完全一致！\n\n"+(got||"(空)");
+        outPre.className="out-pre ac"; outPre.textContent="AC（输出完全一致）\n\n"+(got||"(空)");
         setSt(p.id, 3);
       } else {
         outPre.className="out-pre wa";
-        outPre.textContent="❌ WA\n\n【你的输出】\n"+(got||"(空)")+"\n\n【期望输出】\n"+exp+(d.program_error?"\n\n"+d.program_error:"");
+        outPre.textContent="WA\n\n你的输出：\n"+(got||"(空)")+"\n\n期望输出：\n"+exp;
       }
     }).catch(err => {
-      clearTimeout(tm);
-      outPre.className="out-pre wa";
-      outPre.textContent="在线编译不可用（"+err.message+"）。直接点「⬇ 下载 .cpp」在本地 Dev-C++ 按 F11 跑最稳！";
+      clearTimeout(tm); outPre.className="out-pre wa";
+      outPre.textContent="在线运行失败（"+err.message+"）。可点「下载 .cpp」用本地 Dev-C++ 按 F11 编译运行。";
     });
   };
 }
 
-/* ===== VIEW 3: FLASHCARDS (Fragmented Time Killer!) ===== */
+/* ===== VIEW 3: FLASHCARDS ===== */
 function initFlashcards(){
   let pool = PROBLEMS.slice().sort((a,b) => a.day_order - b.day_order);
   if (state.fcFilter === "todo") pool = pool.filter(p => getSt(p.id) < 3);
-  else if (state.fcFilter.startsWith("d")){
-    const d = Number(state.fcFilter.slice(1));
-    pool = pool.filter(p => p.day === d);
-  }
+  else if (state.fcFilter.startsWith("d")) pool = pool.filter(p => p.day === Number(state.fcFilter.slice(1)));
   state.fcQueue = pool.map(p => p.id);
-  state.fcIdx = 0;
-  state.fcFlipped = false;
-  state.fcDone = 0;
+  state.fcFlipped = false; state.fcDone = 0;
   renderFlashcards();
 }
-
 function renderFlashcards(){
   const main = document.getElementById("main");
-  const filters = [
-    ["all","全部 17 题"], ["todo","只刷未盲写AC"],
-    ["d1","Day 1"],["d2","Day 2"],["d3","Day 3"],["d4","Day 4"],["d5","Day 5"]
-  ];
-  const fHtml = `<div class="fc-filters">${filters.map(([k,lbl]) =>
-    `<button class="fc-pill${state.fcFilter===k?' active':''}" data-fcf="${k}" type="button">${lbl}</button>`
+  const filters = [["all","全部 17 题"],["todo","未 AC"],["d1","Day 1"],["d2","Day 2"],["d3","Day 3"],["d4","Day 4"],["d5","Day 5"]];
+  const fHtml = `<div class="fc-filters">${filters.map(([k,l]) =>
+    `<button class="fc-pill${state.fcFilter===k?' active':''}" data-fcf="${k}" type="button">${l}</button>`
   ).join("")}</div>`;
 
-  if (state.fcQueue.length === 0){
-    main.innerHTML = fHtml + `<div class="card"><div class="card-b" style="text-align:center;padding:40px 16px">
-      <div style="font-size:40px;margin-bottom:8px">🎉</div>
-      <h2 style="margin:0 0 6px">本组全部刷完！</h2>
-      <p style="color:var(--ink2);margin:0 0 16px">零碎时间打卡成功！可以换个筛选再来一轮，或去刷「🎮 碎片点选填空」。</p>
-      <button class="btn primary" id="fcAgainAll" type="button">🔄 重刷全部 17 题</button>
+  if (!state.fcQueue.length){
+    main.innerHTML = fHtml + `<div class="card"><div class="card-b" style="text-align:center;padding:48px 16px">
+      <h2 style="margin:0 0 8px">本轮全部完成</h2>
+      <p style="color:var(--ink2);margin:0 0 18px">这一组已经全部过了一遍，换个筛选或去刷单手填空巩固吧。</p>
+      <button class="btn primary" id="fcAll" type="button">重刷全部 17 题</button>
     </div></div>`;
     bindFcFilters(main);
-    document.getElementById("fcAgainAll").onclick = () => { state.fcFilter = "all"; initFlashcards(); };
+    document.getElementById("fcAll").onclick = () => { state.fcFilter="all"; initFlashcards(); };
     return;
   }
 
   const p = byId[state.fcQueue[0]];
-  const remain = state.fcQueue.length;
   const st = getSt(p.id);
+  const inner = !state.fcFlipped ? `
+    <div class="fc-meta"><span>剩余 ${state.fcQueue.length} 张 · 已记住 ${state.fcDone}</span><span>Day ${p.day} · ${esc(p.family_name)}</span></div>
+    <div class="fc-front">
+      <span class="fc-no">第 ${String(p.no).padStart(2,"0")} 题 · ${esc(p.oj)}</span>
+      <h2>${esc(p.zh)}</h2>
+      <p class="fc-en">${esc(p.en)}</p>
+      <div class="fc-q">先默想 5 秒：用什么算法？核心循环怎么写？考场最大坑是什么？</div>
+    </div>
+    <div class="fc-hint">点击卡片翻面核对</div>
+  ` : `
+    <div class="fc-meta"><span>${String(p.no).padStart(2,"0")} · ${esc(p.zh)}</span><button class="btn sm ghost" id="fcGo" type="button">去刷这题 →</button></div>
+    <div>
+      <p class="sum-lead" style="font-size:14.5px;margin-bottom:10px">${esc(p.hook)}</p>
+      <div class="pit-inline" style="margin-bottom:10px"><b>防坑：</b>${esc(p.exam_pitfall)}</div>
+      <ol class="memo-list" style="font-size:13px;margin-bottom:8px">${p.memo.map(m => `<li>${esc(m)}</li>`).join("")}</ol>
+      <pre class="fc-code">${esc(p.cheat_core)}</pre>
+    </div>
+    <div class="fc-hint" style="color:var(--ink3);font-weight:400">选择下方按钮进入下一张</div>`;
 
-  let cardInner = "";
-  if (!state.fcFlipped){
-    cardInner = `
-      <div class="fc-meta"><span>剩余 ${remain} 张 · 已记住 ${state.fcDone}</span><span>${STATUS_META[st].ico} Day ${p.day} · ${esc(p.family_name)}</span></div>
-      <div class="fc-front-main">
-        <span class="fc-no">第 ${String(p.no).padStart(2,"0")} 题 · ${esc(p.oj)}</span>
-        <h2>${esc(p.zh)}</h2>
-        <p style="margin-bottom:14px">${esc(p.en)}</p>
-        <p style="background:var(--panel2);padding:12px 14px;border-radius:12px;border:1px dashed var(--line2);font-size:13.5px">
-          🧠 <b>先在脑子里默想 5 秒：</b><br>
-          ① 这题用什么模板？<br>
-          ② 核心两行代码怎么写？<br>
-          ③ 考场最大的坑是什么？
-        </p>
-      </div>
-      <div class="fc-tap-hint">👆 点击卡片任意位置翻面核对答案</div>`;
-  } else {
-    cardInner = `
-      <div class="fc-meta"><span>第 ${String(p.no).padStart(2,"0")} 题 · ${esc(p.zh)}</span><button class="btn" style="min-height:28px;padding:2px 9px;font-size:11.5px" id="fcGoDetail" type="button">去精学这题 →</button></div>
-      <div>
-        <div class="hook-box" style="margin-bottom:8px;font-size:13.8px">💡 ${esc(p.hook)}</div>
-        <div class="pitfall-box" style="margin-bottom:8px;font-size:12.8px">⚠️ <b>红牌坑：</b>${esc(p.exam_pitfall)}</div>
-        <ol class="memo-ul" style="font-size:13px;margin-bottom:8px">${p.memo.map(m => `<li style="font-size:13px">${esc(m)}</li>`).join("")}</ol>
-        <pre class="fc-back-code">${esc(p.cheat_core)}</pre>
-      </div>
-      <div class="fc-tap-hint" style="color:var(--ink3)">👇 诚实评估，点击下方按钮切下一题</div>`;
-  }
-
-  main.innerHTML = `
-    ${fHtml}
-    <div class="fc-card${state.fcFlipped?' flipped':''}" id="fcCard">${cardInner}</div>
+  main.innerHTML = `${fHtml}
+    <div class="fc-card" id="fcCard">${inner}</div>
     <div class="fc-actions">
-      <button class="fc-act again" id="fcForget" type="button">😅 模糊 / 重考</button>
-      <button class="fc-act good" id="fcKnow" type="button">😎 秒答记住了！</button>
+      <button class="fc-act again" id="fcForget" type="button">模糊，稍后重考</button>
+      <button class="fc-act good" id="fcKnow" type="button">记住了</button>
     </div>`;
 
   bindFcFilters(main);
   document.getElementById("fcCard").onclick = e => {
-    if (e.target.closest("#fcGoDetail")) return;
-    state.fcFlipped = !state.fcFlipped;
-    renderFlashcards();
+    if (e.target.closest("#fcGo")) return;
+    state.fcFlipped = !state.fcFlipped; renderFlashcards();
   };
-  const goD = document.getElementById("fcGoDetail");
-  if (goD) goD.onclick = e => { e.stopPropagation(); openProblem(p.id, "game"); };
-
+  const go = document.getElementById("fcGo");
+  if (go) go.onclick = e => { e.stopPropagation(); openProblem(p.id, "game"); };
   document.getElementById("fcForget").onclick = () => {
-    const cur = state.fcQueue.shift();
-    state.fcQueue.push(cur); // Re-queue at end for spaced repetition!
-    state.fcFlipped = false;
-    renderFlashcards();
+    state.fcQueue.push(state.fcQueue.shift()); state.fcFlipped = false; renderFlashcards();
   };
   document.getElementById("fcKnow").onclick = () => {
-    const cur = state.fcQueue.shift();
-    if (getSt(cur) === 0) setSt(cur, 1);
-    state.fcDone++;
-    state.fcFlipped = false;
-    renderFlashcards();
+    const id = state.fcQueue.shift();
+    if (getSt(id) === 0) setSt(id, 1);
+    state.fcDone++; state.fcFlipped = false; renderFlashcards();
   };
 }
 function bindFcFilters(main){
-  main.querySelectorAll(".fc-pill").forEach(b => b.onclick = () => {
-    state.fcFilter = b.dataset.fcf;
-    initFlashcards();
-  });
+  main.querySelectorAll(".fc-pill").forEach(b => b.onclick = () => { state.fcFilter = b.dataset.fcf; initFlashcards(); });
 }
 
-/* ===== VIEW 4: CRAM SHEET + PHONE/PC PROGRESS SYNC ===== */
+/* ===== VIEW 4: CRAM SHEET & SYNC ===== */
 function renderCram(){
   const list = getOrderedList();
   const main = document.getElementById("main");
   main.innerHTML = `
   <div class="card">
     <div class="card-h">
-      <span class="ico">🚀</span>考前 10 分钟救命小抄（17 题）
-      <button class="btn" style="margin-left:auto;min-height:32px;padding:4px 10px;font-size:12px" id="pitOnlyBtn" type="button">${state.onlyPitfall ? "显示全部" : "仅看红牌防坑"}</button>
-      <button class="btn primary" style="min-height:32px;padding:4px 10px;font-size:12px" onclick="window.print()" type="button">🖨️ 打印/PDF</button>
+      <span>考前 10 分钟速记小抄</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn sm" id="pitBtn" type="button">${state.onlyPitfall ? "显示全部" : "仅看防坑"}</button>
+        <button class="btn sm primary" onclick="window.print()" type="button">打印 / PDF</button>
+      </div>
     </div>
-    <div class="card-b" style="padding:12px">
-      ${list.map(p => {
-        const st = getSt(p.id);
-        return `<div class="cram-card">
-          <div class="cram-top">
-            <b data-go="${p.id}">${String(p.no).padStart(2,"0")} ${esc(p.zh)}</b>
-            <span class="tag-mini">${STATUS_META[st].ico} D${p.day}</span>
-          </div>
-          ${state.onlyPitfall ? "" : `<div style="font-size:13px;color:var(--ink2)">${esc(p.hook)}</div>`}
-          <div class="cram-pit">⚠️ <b>必防大坑：</b>${esc(p.exam_pitfall)}</div>
-          ${state.onlyPitfall ? "" : `<pre class="cram-code">${esc(p.cheat_core)}</pre>`}
-        </div>`;
-      }).join("")}
-    </div>
+    <div>${list.map(p => {
+      const s = getSt(p.id);
+      return `<div class="cram-item">
+        <div class="cram-top">
+          <b data-go="${p.id}">${String(p.no).padStart(2,"0")} · ${esc(p.zh)}</b>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3)">Day ${p.day} <span class="sdot s${s}"></span></span>
+        </div>
+        ${state.onlyPitfall ? "" : `<div style="font-size:13px;color:var(--ink2);margin-bottom:6px">${esc(p.hook)}</div>`}
+        <div class="pit-inline"><b>防坑：</b>${esc(p.exam_pitfall)}</div>
+        ${state.onlyPitfall ? "" : `<pre class="cram-code">${esc(p.cheat_core)}</pre>`}
+      </div>`;
+    }).join("")}</div>
   </div>
 
   <div class="card">
-    <div class="card-h"><span class="ico">🔄</span>手机 ↔ 电脑 进度同步码</div>
+    <div class="card-h"><span>手机与电脑进度同步</span></div>
     <div class="card-b">
-      <p style="margin:0 0 8px;font-size:13px;color:var(--ink2)">因为手机和电脑浏览器本地存储独立，点「复制进度码」发到微信，在另一端粘贴导入就能秒同步 17 题打卡状态！</p>
-      <div class="sync-box">
-        <button class="btn primary" id="expSyncBtn" type="button">📤 复制当前进度码</button>
-        <button class="btn" id="impSyncBtn" type="button">📥 粘贴导入进度码</button>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--ink2)">复制一行短进度码发到微信，在另一端粘贴导入即可同步全部 17 题打卡状态。</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm primary" id="expSync" type="button">复制进度码</button>
+        <button class="btn sm" id="impSync" type="button">粘贴导入</button>
       </div>
     </div>
   </div>`;
 
   main.querySelectorAll("[data-go]").forEach(el => el.onclick = () => openProblem(el.dataset.go));
-  document.getElementById("pitOnlyBtn").onclick = () => { state.onlyPitfall = !state.onlyPitfall; renderCram(); };
-  document.getElementById("expSyncBtn").onclick = function(){
-    const code = "ALGO17:" + PROBLEMS.map(p => getSt(p.id)).join("");
-    copyText(code, this);
-  };
-  document.getElementById("impSyncBtn").onclick = () => {
+  document.getElementById("pitBtn").onclick = () => { state.onlyPitfall = !state.onlyPitfall; renderCram(); };
+  document.getElementById("expSync").onclick = function(){ copyText("ALGO17:" + PROBLEMS.map(p => getSt(p.id)).join(""), this); };
+  document.getElementById("impSync").onclick = () => {
     const raw = prompt("请粘贴进度码（形如 ALGO17:0123...）：");
     if (!raw) return;
     const m = raw.trim().match(/^ALGO17:([0-3]{17})$/);
-    if (!m){ alert("格式不对！应为 ALGO17: 加 17 位 0~3 数字。"); return; }
+    if (!m){ alert("格式不对，应为 ALGO17: 加 17 位数字。"); return; }
     PROBLEMS.forEach((p, i) => { state.status[p.id] = Number(m[1][i]); });
     localStorage.setItem("algo17_status_v2", JSON.stringify(state.status));
     updateProgress(); renderNav(); renderCram();
-    alert("🎉 17 题进度同步成功！");
+    alert("进度同步成功！");
   };
 }
 
-/* ===== VISUALIZER ENGINE (Shared, 375px Mobile Safe) ===== */
+/* ===== VISUALIZER ENGINE ===== */
 function initViz(p){
   const viz = VIZ_DATA[p.id];
   const total = viz.steps.length;
@@ -1484,34 +1368,29 @@ function initViz(p){
   const vNext = document.getElementById("vNext");
   const vPlay = document.getElementById("vPlay");
   const vReset = document.getElementById("vReset");
-  const vCount = document.getElementById("vCount");
-  const vTitle = document.getElementById("vTitle");
-  const vDesc = document.getElementById("vDesc");
-  const vFormula = document.getElementById("vFormula");
-  const vStage = document.getElementById("vStage");
 
   function draw(){
     state.vizStep[p.id] = cur;
     const st = viz.steps[cur];
-    vCount.textContent = `${cur + 1} / ${total}`;
+    document.getElementById("vCount").textContent = `${cur + 1} / ${total}`;
     vPrev.disabled = cur === 0;
     vNext.disabled = cur === total - 1;
-    vTitle.textContent = st.title;
-    vDesc.textContent = st.desc;
-    vFormula.textContent = st.formula;
-    vStage.innerHTML = renderVizStage(viz, st);
+    document.getElementById("vTitle").textContent = st.title;
+    document.getElementById("vDesc").textContent = st.desc;
+    document.getElementById("vFormula").textContent = st.formula;
+    document.getElementById("vStage").innerHTML = renderVizStage(viz, st);
   }
-  vPrev.onclick = () => { stopVizTimer(); vPlay.textContent = "▶ 自动"; if (cur > 0){ cur--; draw(); } };
-  vNext.onclick = () => { stopVizTimer(); vPlay.textContent = "▶ 自动"; if (cur < total - 1){ cur++; draw(); } };
-  vReset.onclick = () => { stopVizTimer(); vPlay.textContent = "▶ 自动"; cur = 0; draw(); };
+  vPrev.onclick = () => { stopVizTimer(); vPlay.textContent = "自动"; if (cur > 0){ cur--; draw(); } };
+  vNext.onclick = () => { stopVizTimer(); vPlay.textContent = "自动"; if (cur < total - 1){ cur++; draw(); } };
+  vReset.onclick = () => { stopVizTimer(); vPlay.textContent = "自动"; cur = 0; draw(); };
   vPlay.onclick = () => {
-    if (state.vizTimer){ stopVizTimer(); vPlay.textContent = "▶ 自动"; return; }
+    if (state.vizTimer){ stopVizTimer(); vPlay.textContent = "自动"; return; }
     if (cur >= total - 1) cur = 0;
     draw();
-    vPlay.textContent = "⏸ 暂停";
+    vPlay.textContent = "暂停";
     state.vizTimer = setInterval(() => {
       if (cur < total - 1){ cur++; draw(); }
-      else { stopVizTimer(); vPlay.textContent = "▶ 自动"; }
+      else { stopVizTimer(); vPlay.textContent = "自动"; }
     }, 1800);
   };
   draw();
@@ -1544,20 +1423,20 @@ function renderVizStage(viz, st){
     return h + `</table>`;
   }
   if (viz.kind === "straws"){
-    const W=400, H=240, pad=26;
+    const W=400, H=235, pad=26;
     const sx = x => pad + (x/8)*(W-2*pad), sy = y => H-pad - (y/10)*(H-2*pad);
     const colMap = {g1:"#10b981", g2:"#3b82f6", g3:"#94a3b8"};
-    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:440px;height:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px">`;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:440px;height:auto;background:var(--subtle);border-radius:10px">`;
     viz.straws.forEach(s => {
       const col = colMap[st.groups[String(s.id)]] || "#64748b";
       const act = st.active.includes(s.id);
       const x1=sx(s.x1),y1=sy(s.y1),x2=sx(s.x2),y2=sy(s.y2);
-      svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${act?5:3}" stroke-linecap="round"/>`;
-      svg += `<text x="${(x1+x2)/2}" y="${(y1+y2)/2-7}" font-size="12" font-weight="700" fill="${col}" text-anchor="middle">#${s.id}</text>`;
+      svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${act?4.5:2.8}" stroke-linecap="round"/>`;
+      svg += `<text x="${(x1+x2)/2}" y="${(y1+y2)/2-7}" font-size="11.5" font-weight="600" fill="${col}" text-anchor="middle">#${s.id}</text>`;
     });
     (st.dots||[]).forEach(d => {
-      svg += `<circle cx="${sx(d[0])}" cy="${sy(d[1])}" r="6" fill="none" stroke="#ef4444" stroke-width="2.5"/>`;
-      svg += `<text x="${sx(d[0])+8}" y="${sy(d[1])+4}" font-size="11" font-weight="700" fill="#ef4444">${esc(d[2])}</text>`;
+      svg += `<circle cx="${sx(d[0])}" cy="${sy(d[1])}" r="5.5" fill="none" stroke="#ef4444" stroke-width="2"/>`;
+      svg += `<text x="${sx(d[0])+8}" y="${sy(d[1])+4}" font-size="10.5" font-weight="600" fill="#ef4444">${esc(d[2])}</text>`;
     });
     return svg + `</svg>`;
   }
@@ -1565,20 +1444,20 @@ function renderVizStage(viz, st){
     const treeSet = new Set(st.tree);
     const chosenSet = new Set(st.chosen.map(e => Math.min(e[0],e[1])+"-"+Math.max(e[0],e[1])));
     const newK = st.newEdge ? Math.min(st.newEdge[0],st.newEdge[1])+"-"+Math.max(st.newEdge[0],st.newEdge[1]) : "";
-    let svg = `<svg viewBox="0 0 460 250" style="width:100%;max-width:460px;height:auto;background:var(--panel2);border:1px solid var(--line);border-radius:10px">`;
+    let svg = `<svg viewBox="0 0 460 250" style="width:100%;max-width:460px;height:auto;background:var(--subtle);border-radius:10px">`;
     viz.edges.forEach(e => {
       const u=viz.nodes[e[0]], v=viz.nodes[e[1]], w=e[2];
       const k=Math.min(e[0],e[1])+"-"+Math.max(e[0],e[1]);
       const isCh=chosenSet.has(k), isNew=k===newK, isCr=!isCh && (treeSet.has(e[0])!==treeSet.has(e[1]));
-      const stroke = isNew?"#10b981":isCh?"#3b82f6":isCr?"#f59e0b":"#94a3b8";
-      svg += `<line x1="${u.x}" y1="${u.y}" x2="${v.x}" y2="${v.y}" stroke="${stroke}" stroke-width="${isNew?4.5:isCh?3.5:isCr?2.2:1.3}" ${isCr?'stroke-dasharray="5,4"':''}/>`;
+      const stroke = isNew?"#10b981":isCh?"#3b82f6":isCr?"#f59e0b":"#9ca3af";
+      svg += `<line x1="${u.x}" y1="${u.y}" x2="${v.x}" y2="${v.y}" stroke="${stroke}" stroke-width="${isNew?4:isCh?3:isCr?2:1.2}" ${isCr?'stroke-dasharray="5,4"':''}/>`;
       const mx=(u.x+v.x)/2, my=(u.y+v.y)/2;
-      svg += `<rect x="${mx-10}" y="${my-9}" width="20" height="17" rx="4" fill="#fff" stroke="${stroke}"/><text x="${mx}" y="${my+4}" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">${w}</text>`;
+      svg += `<rect x="${mx-10}" y="${my-9}" width="20" height="17" rx="4" fill="#fff" stroke="${stroke}"/><text x="${mx}" y="${my+4}" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">${w}</text>`;
     });
     viz.nodes.forEach(n => {
       const inT = treeSet.has(n.id);
-      svg += `<circle cx="${n.x}" cy="${n.y}" r="18" fill="${inT?'#2563eb':'#fff'}" stroke="${inT?'#1d4ed8':'#64748b'}" stroke-width="2.5"/>`;
-      svg += `<text x="${n.x}" y="${n.y+5}" font-size="14" font-weight="800" fill="${inT?'#fff':'#1e293b'}" text-anchor="middle">${n.ch}</text>`;
+      svg += `<circle cx="${n.x}" cy="${n.y}" r="17" fill="${inT?'#2563eb':'#fff'}" stroke="${inT?'#2563eb':'#6b7280'}" stroke-width="2"/>`;
+      svg += `<text x="${n.x}" y="${n.y+5}" font-size="13.5" font-weight="700" fill="${inT?'#fff':'#1f2937'}" text-anchor="middle">${n.ch}</text>`;
     });
     return svg + `</svg>`;
   }
@@ -1586,7 +1465,7 @@ function renderVizStage(viz, st){
     let h = "";
     if (st.pool && st.pool.length) h += `<div class="huf-pool">${st.pool.map(n => `<div class="huf-node ${n.state}">#${n.id} ${esc(n.label)}</div>`).join("")}</div>`;
     if (st.merges && st.merges.length) h += `<div class="huf-log">${st.merges.map(m => `<span class="huf-chip">#${m.pid}(${m.pw})=0[${esc(m.left)}]+1[${esc(m.right)}]</span>`).join("")}</div>`;
-    if (st.codes) h += `<div class="tc-list" style="margin-top:8px">${st.codes.map(c => `<div class="tc-item" style="display:flex;justify-content:space-between;font-family:var(--mono)"><span><b>${c.ch}</b>(${c.w}) 爬:${c.raw}</span><span style="color:var(--ok);font-weight:800">→ ${c.code}</span></div>`).join("")}</div>`;
+    if (st.codes) h += `<div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">${st.codes.map(c => `<div style="display:flex;justify-content:space-between;padding:5px 9px;border-radius:7px;background:var(--subtle);font-family:var(--mono);font-size:12.5px"><span><b>${c.ch}</b>(${c.w}) 爬:${c.raw}</span><span style="color:var(--ok);font-weight:700">${c.code}</span></div>`).join("")}</div>`;
     return h;
   }
   if (viz.kind === "slots"){
@@ -1595,7 +1474,7 @@ function renderVizStage(viz, st){
       const sn = idx + 1;
       h += `<div class="slot-box${st.hitSlot===sn?' hit':''}"><div class="slot-top">槽#${sn}</div><div class="slot-val">${sv?esc(sv):'·'}</div><span class="slot-fa">fa→${st.fa[sn]}</span></div>`;
     });
-    return h + `</div><div class="pen-bin">💸 认罚：${st.penalties.length?esc(st.penalties.join(" + ")):"无"} | <b>总罚=${st.ans}</b></div>`;
+    return h + `</div><div class="pen-bin">认罚：${st.penalties.length?esc(st.penalties.join(" + ")):"无"} · 累计罚金 = <b>${st.ans}</b></div>`;
   }
   if (viz.kind === "gantt"){
     const maxT = viz.maxT;
@@ -1627,11 +1506,11 @@ function renderVizStage(viz, st){
   if (viz.kind === "maze"){
     const pm = {}; st.path.forEach((pt, i) => { pm[pt[0]+","+pt[1]] = i+1; });
     const hk = st.path.length ? st.path[st.path.length-1].join(",") : "";
-    let h = `<div class="maze-grid" style="grid-template-columns:repeat(${st.cols},46px)">`;
+    let h = `<div class="maze-grid" style="grid-template-columns:repeat(${st.cols},44px)">`;
     for (let r=0; r<st.rows; r++) for (let c=0; c<st.cols; c++){
       const ch = st.grid[r][c], k = r+","+c;
       const cls = ch==="X"?"wall": k===hk?(st.pruned?"pruned":"head"): pm[k]?"step":"";
-      h += `<div class="mz-cell ${cls}">${ch==="X"?"🧱":ch}${pm[k]?`<span class="mz-ord">#${pm[k]}</span>`:""}</div>`;
+      h += `<div class="mz-cell ${cls}">${ch==="X"?"X":ch}${pm[k]?`<span class="mz-ord">${pm[k]}</span>`:""}</div>`;
     }
     return h + `</div>`;
   }
@@ -1640,7 +1519,7 @@ function renderVizStage(viz, st){
 
 function copyText(text, btn){
   const old = btn.textContent;
-  const done = () => { btn.textContent = "✓ 已复制"; setTimeout(() => { btn.textContent = old; }, 1300); };
+  const done = () => { btn.textContent = "已复制"; setTimeout(() => { btn.textContent = old; }, 1300); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fb);
   else fb();
   function fb(){
@@ -1650,7 +1529,7 @@ function copyText(text, btn){
   }
 }
 
-/* ===== Global Drawer & Nav Bindings ===== */
+/* Global Bindings */
 const side = document.getElementById("side");
 const backdrop = document.getElementById("backdrop");
 function closeDrawer(){ side.classList.remove("open"); backdrop.classList.remove("show"); }
@@ -1658,10 +1537,10 @@ document.getElementById("mMenuBtn").onclick = () => { side.classList.add("open")
 backdrop.onclick = closeDrawer;
 
 document.querySelectorAll(".mb-btn").forEach(b => b.onclick = () => { closeDrawer(); goView(b.dataset.mb); });
-document.querySelectorAll(".snm-btn").forEach(b => b.onclick = () => { closeDrawer(); goView(b.dataset.navview); });
-document.querySelectorAll(".s-tab").forEach(b => b.onclick = () => {
+document.querySelectorAll(".sl-btn").forEach(b => b.onclick = () => { closeDrawer(); goView(b.dataset.navview); });
+document.querySelectorAll(".so-btn").forEach(b => b.onclick = () => {
   state.order = b.dataset.order;
-  document.querySelectorAll(".s-tab").forEach(x => x.classList.toggle("active", x.dataset.order === state.order));
+  document.querySelectorAll(".so-btn").forEach(x => x.classList.toggle("active", x.dataset.order === state.order));
   renderNav();
   if (state.view === "cram") renderCram();
   if (state.view === "problem") renderProblem(byId[state.curId]);
@@ -1669,7 +1548,7 @@ document.querySelectorAll(".s-tab").forEach(b => b.onclick = () => {
 document.getElementById("q").oninput = e => { state.search = e.target.value; renderNav(); };
 document.getElementById("todoBtn").onclick = function(){ state.onlyTodo = !state.onlyTodo; this.classList.toggle("on", state.onlyTodo); renderNav(); };
 
-/* ===== Boot ===== */
+/* Boot */
 updateProgress();
 renderNav();
 renderHome();
